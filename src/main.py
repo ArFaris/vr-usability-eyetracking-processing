@@ -1,26 +1,23 @@
-from data_processing import (
-    validate_file,
-    filter_blinks,
-    assign_aoi,
-    process_session
-)
+import sys
+from data_processing.validation import validate_file
+from data_processing.filtering import filter_blinks
+from data_processing.synchronization import assign_aoi
+from data_processing.metrics import process_session, generate_heatmaps, export_to_pdf
+from dictionaries.aoi_dict import AOI_DICT
 
 def process_session_pipeline():
-    current_aoi_dict = [
-        {"id": 1, "name": "Спидометр", "x_min": 100, "x_max": 300, "y_min": 100, "y_max": 300},
-        {"id": 2, "name": "Зеркало", "x_min": 500, "x_max": 700, "y_min": 800, "y_max": 900}
-    ]
-    
     raw_gaze, raw_emotions = validate_file("session_1042_telemetry.json")
-    
+
+    if not raw_gaze and not raw_emotions:
+        print("\n[CRITICAL] Критическая ошибка валидации: Данные отсутствуют.")
+        print("Конвейер остановлен. Итоговый отчет не сформирован.")
+        sys.exit(1)
+
     clean_gaze = filter_blinks(raw_gaze)
-    processed_gaze = assign_aoi(clean_gaze, current_aoi_dict)
+    processed_gaze = assign_aoi(clean_gaze, AOI_DICT)
     session_metrics = process_session(processed_gaze, raw_emotions)
-    
-    print("\nИТОГОВЫЙ ОТЧЕТ СФОРМИРОВАН")
-    print(f"Всего валидных точек: {session_metrics['total_valid_points']}")
-    print(f"Попадания в зоны (ID зоны: количество): {session_metrics['aoi_hits']}")
-    print(f"Средняя интенсивность эмоций: {session_metrics['avg_emotion_intensity']}")
+    generate_heatmaps(processed_gaze, raw_emotions)
+    export_to_pdf(session_metrics, "final_report.pdf")
 
 if __name__ == "__main__":
     process_session_pipeline()
