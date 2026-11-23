@@ -1,5 +1,5 @@
 import json
-from dictionaries.emotions import EMOTION_DICT
+from python.dictionaries.emotions import EMOTION_DICT
 
 def validate_file(file_path: str) -> tuple:
     print(f"[*] Загрузка логов из: {file_path}")

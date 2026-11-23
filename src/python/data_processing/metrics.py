@@ -2,8 +2,8 @@ import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 import matplotlib.patches as patches
 from matplotlib.backends.backend_pdf import PdfPages
-from dictionaries.emotions import EMOTION_DICT
-from dictionaries.emotions_categories import CATEGORY_DICT
+from python.dictionaries.emotions import EMOTION_DICT
+from python.dictionaries.emotions_categories import CATEGORY_DICT
 
 def _time_to_seconds(time_str: str) -> int:
     if not time_str:

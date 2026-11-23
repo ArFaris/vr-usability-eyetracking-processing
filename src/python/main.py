@@ -1,9 +1,9 @@
 import sys
-from data_processing.validation import validate_file
-from data_processing.filtering import filter_blinks
-from data_processing.synchronization import assign_aoi
-from data_processing.metrics import process_session, generate_heatmaps, export_to_pdf
-from dictionaries.aoi_dict import AOI_DICT
+from python.data_processing.validation import validate_file
+from python.data_processing.filtering import filter_blinks
+from python.data_processing.synchronization import assign_aoi
+from python.data_processing.metrics import process_session, generate_heatmaps, export_to_pdf
+from python.dictionaries.aoi_dict import AOI_DICT
 
 def process_session_pipeline():
     raw_gaze, raw_emotions = validate_file("session_1042_telemetry.json")
