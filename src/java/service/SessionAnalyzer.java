@@ -16,10 +16,11 @@ import model.FacialExpressionEvent;
 import model.GazePoint;
 import model.TestSession;
 import model.VRApplication;
+import java.util.HashSet;
 
 public class SessionAnalyzer {
     public static final int DEFAULT_GAZE_RATE_HZ = 10;
-    public static final int LAST_EVENT_DEFAULT_DURATION_SEC = 3;
+    public static final int LAST_EVENT_DEFAULT_DURATION_SEC = 1;
 
     private final int gazeRateHz;
     private final TelemetryDictionaries dictionaries;
@@ -80,12 +81,14 @@ public class SessionAnalyzer {
         Map<Integer, Integer> aoiCounts = new TreeMap<>();
         Set<Integer> visitedAois = new TreeSet<>();
 
+        Map<Integer, Set<String>> uniqueTimesPerAoi = new TreeMap<>();
         for (GazePoint pt : gazePoints) {
             if (pt.getAoi().isPresent()) {
                 int aoiId = pt.getAoi().get().getId();
                 visitedAois.add(aoiId);
                 pupilSums.put(aoiId, pupilSums.getOrDefault(aoiId, 0.0) + pt.getPupilSize());
                 aoiCounts.put(aoiId, aoiCounts.getOrDefault(aoiId, 0) + 1);
+                uniqueTimesPerAoi.computeIfAbsent(aoiId, k -> new HashSet<>()).add(pt.getExactTime());
             }
         }
 
@@ -96,7 +99,10 @@ public class SessionAnalyzer {
             avgPupilPerAoi.put(aoiId, round2(pupilSums.get(aoiId) / count));
         }
 
-        Map<Integer, Double> dwellTimePerAoi = calculateDwellTime(aoiCounts);
+        Map<Integer, Double> dwellTimePerAoi = new LinkedHashMap<>();
+        for (Map.Entry<Integer, Set<String>> entry : uniqueTimesPerAoi.entrySet()) {
+            dwellTimePerAoi.put(entry.getKey(), (double) entry.getValue().size());
+        }
 
         Map<Integer, Integer> emotionsByCategory = new TreeMap<>();
         Map<Integer, Integer> categoryDurations = new TreeMap<>();
@@ -165,14 +171,6 @@ public class SessionAnalyzer {
                 predominantEmotionDurObj,
                 predominantEmotionDur
         );
-    }
-
-    private Map<Integer, Double> calculateDwellTime(Map<Integer, Integer> aoiCounts) {
-        Map<Integer, Double> dwell = new LinkedHashMap<>();
-        for (Map.Entry<Integer, Integer> entry : aoiCounts.entrySet()) {
-            dwell.put(entry.getKey(), round2((double) entry.getValue() / gazeRateHz));
-        }
-        return dwell;
     }
 
     private double round2(double value) {

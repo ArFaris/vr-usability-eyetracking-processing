@@ -215,7 +215,6 @@ public class ChartVisualizer {
         g.setFont(new Font("SansSerif", Font.PLAIN, 13));
         FontMetrics tickFm = g.getFontMetrics();
 
-        // Horizontal gridlines & Y ticks
         BasicStroke dashed = new BasicStroke(1.0f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
                 10.0f, new float[]{5.0f, 5.0f}, 0.0f);
         for (int i = 0; i <= yTicks; i++) {
@@ -232,7 +231,6 @@ public class ChartVisualizer {
             g.drawString(lbl, left - tickFm.stringWidth(lbl) - 10, py + 5);
         }
 
-        // Vertical gridlines & X ticks
         for (int i = 0; i <= xTicks; i++) {
             double frac = (double) i / xTicks;
             int val = minX + (int) Math.round(frac * (maxX - minX));
@@ -247,12 +245,10 @@ public class ChartVisualizer {
             g.drawString(lbl, px - tickFm.stringWidth(lbl) / 2, top + plotH + 22);
         }
 
-        // Axes border
         g.setStroke(new BasicStroke(1.5f));
         g.setColor(new Color(44, 62, 80));
         g.drawRect(left, top, plotW, plotH);
 
-        // Axis titles
         g.setFont(new Font("SansSerif", Font.BOLD, 15));
         FontMetrics axFm = g.getFontMetrics();
         g.drawString(xLabel, left + (plotW - axFm.stringWidth(xLabel)) / 2, top + plotH + 54);

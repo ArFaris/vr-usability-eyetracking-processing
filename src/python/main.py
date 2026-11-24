@@ -6,7 +6,7 @@ from python.data_processing.metrics import process_session, generate_heatmaps, e
 from python.dictionaries.aoi_dict import AOI_DICT
 
 def process_session_pipeline():
-    raw_gaze, raw_emotions = validate_file("session_1042_telemetry.json")
+    raw_gaze, raw_emotions = validate_file("src/session_1042_telemetry.json")
 
     if not raw_gaze and not raw_emotions:
         print("\n[CRITICAL] Критическая ошибка валидации: Данные отсутствуют.")

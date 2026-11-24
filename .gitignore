@@ -20,6 +20,18 @@ wheels/
 .installed.cfg
 *.egg
 
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+out/
+target/
+build/
+hs_err_pid*
+replay_pid*
+
 # Virtual environments
 .venv/
 venv/
@@ -56,3 +68,6 @@ Thumbs.db
 # Reports
 *.pdf
 !translation/original.pdf
+*.json
+!src/session_1042_telemetry.json
+!docs/*/*.pdf
