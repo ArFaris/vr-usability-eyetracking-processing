@@ -16,7 +16,6 @@ import model.FacialExpressionEvent;
 import model.GazePoint;
 import model.TestSession;
 import model.VRApplication;
-import java.util.HashSet;
 
 public class SessionAnalyzer {
     public static final int DEFAULT_GAZE_RATE_HZ = 10;
@@ -81,36 +80,34 @@ public class SessionAnalyzer {
         Map<Integer, Integer> aoiCounts = new TreeMap<>();
         Set<Integer> visitedAois = new TreeSet<>();
 
-        Map<Integer, Set<String>> uniqueTimesPerAoi = new TreeMap<>();
         for (GazePoint pt : gazePoints) {
             if (pt.getAoi().isPresent()) {
                 int aoiId = pt.getAoi().get().getId();
                 visitedAois.add(aoiId);
                 pupilSums.put(aoiId, pupilSums.getOrDefault(aoiId, 0.0) + pt.getPupilSize());
                 aoiCounts.put(aoiId, aoiCounts.getOrDefault(aoiId, 0) + 1);
-                uniqueTimesPerAoi.computeIfAbsent(aoiId, k -> new HashSet<>()).add(pt.getExactTime());
             }
         }
 
         Map<Integer, Double> avgPupilPerAoi = new LinkedHashMap<>();
+        Map<Integer, Double> dwellTimePerAoi = new LinkedHashMap<>();
         for (Map.Entry<Integer, Integer> entry : aoiCounts.entrySet()) {
             int aoiId = entry.getKey();
             int count = entry.getValue();
             avgPupilPerAoi.put(aoiId, round2(pupilSums.get(aoiId) / count));
-        }
-
-        Map<Integer, Double> dwellTimePerAoi = new LinkedHashMap<>();
-        for (Map.Entry<Integer, Set<String>> entry : uniqueTimesPerAoi.entrySet()) {
-            dwellTimePerAoi.put(entry.getKey(), (double) entry.getValue().size());
+            dwellTimePerAoi.put(aoiId, round2((double) count / gazeRateHz));
         }
 
         Map<Integer, Integer> emotionsByCategory = new TreeMap<>();
         Map<Integer, Integer> categoryDurations = new TreeMap<>();
         Map<Integer, Integer> emotionDurations = new TreeMap<>();
 
+        List<FacialExpressionEvent> sortedEvents = new ArrayList<>(events);
+        sortedEvents.sort(Comparator.comparingInt(FacialExpressionEvent::getTimeInSeconds));
+
         FacialExpressionEvent peakEvent = null;
-        for (int i = 0; i < events.size(); i++) {
-            FacialExpressionEvent current = events.get(i);
+        for (int i = 0; i < sortedEvents.size(); i++) {
+            FacialExpressionEvent current = sortedEvents.get(i);
             Emotion emotion = current.getEmotion();
             int categoryId = emotion.getCategory().getId();
             int emotionId = emotion.getId();
@@ -122,8 +119,8 @@ public class SessionAnalyzer {
             }
 
             int durationSec;
-            if (i + 1 < events.size()) {
-                int delta = events.get(i + 1).getTimeInSeconds() - current.getTimeInSeconds();
+            if (i + 1 < sortedEvents.size()) {
+                int delta = sortedEvents.get(i + 1).getTimeInSeconds() - current.getTimeInSeconds();
                 durationSec = Math.max(1, delta);
             } else {
                 durationSec = LAST_EVENT_DEFAULT_DURATION_SEC;
