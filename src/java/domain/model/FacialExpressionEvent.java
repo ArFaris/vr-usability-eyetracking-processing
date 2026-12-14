@@ -1,6 +1,8 @@
 package domain.model;
 
 import java.util.Locale;
+import java.time.Duration;
+import java.util.UUID;
 
 public class FacialExpressionEvent extends TelemetryRecord {
     public static final double MIN_INTENSITY = 0.0;
@@ -9,7 +11,7 @@ public class FacialExpressionEvent extends TelemetryRecord {
     private final Emotion emotion;
     private final double intensity;
 
-    public FacialExpressionEvent(int id, String exactTime, Emotion emotion, double intensity) {
+    public FacialExpressionEvent(UUID id, Duration exactTime, Emotion emotion, double intensity) {
         super(id, exactTime);
         this.emotion = emotion;
         this.intensity = intensity;
@@ -25,7 +27,7 @@ public class FacialExpressionEvent extends TelemetryRecord {
 
     @Override
     public boolean isValid() {
-        return id > 0
+        return id != null
                 && hasValidTimestamp()
                 && emotion != null
                 && intensity >= MIN_INTENSITY
@@ -35,7 +37,7 @@ public class FacialExpressionEvent extends TelemetryRecord {
     @Override
     public String describe() {
         String emoName = (emotion != null) ? emotion.getName() : "Unknown";
-        return String.format(Locale.US, "FacialExpressionEvent{id=%d, time=%s, emotion=%s, intensity=%.2f}",
-                id, exactTime, emoName, intensity);
+        return String.format(Locale.US, "FacialExpressionEvent{id=%s, time=%s, emotion=%s, intensity=%.2f}",
+                id, formatExactTime(), emoName, intensity);
     }
 }

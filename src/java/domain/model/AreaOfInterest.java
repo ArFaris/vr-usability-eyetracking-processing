@@ -1,20 +1,21 @@
 package domain.model;
 
 import java.util.Objects;
+import java.util.UUID;
 
 public class AreaOfInterest {
-    private final int id;
+    private final UUID id;
     private final String name;
     private final int xMin;
     private final int xMax;
     private final int yMin;
     private final int yMax;
 
-    public AreaOfInterest(int id, String name, int xMin, int xMax, int yMin, int yMax) {
+    public AreaOfInterest(UUID id, String name, int xMin, int xMax, int yMin, int yMax) {
         if (xMin > xMax || yMin > yMax) {
             throw new IllegalArgumentException("Invalid AOI bounds for " + name);
         }
-        this.id = id;
+        this.id = Objects.requireNonNull(id, "id must not be null");
         this.name = Objects.requireNonNull(name, "name must not be null");
         this.xMin = xMin;
         this.xMax = xMax;
@@ -22,7 +23,7 @@ public class AreaOfInterest {
         this.yMax = yMax;
     }
 
-    public int getId() {
+    public UUID getId() {
         return id;
     }
 

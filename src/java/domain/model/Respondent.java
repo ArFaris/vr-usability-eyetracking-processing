@@ -15,7 +15,10 @@ public class Respondent {
             throw new IllegalArgumentException("age must be in range 1..120");
         }
         this.age = age;
-        this.gender = Objects.requireNonNull(gender, "gender must not be null");
+        if (!"F".equals(gender) && !"M".equals(gender)) {
+            throw new IllegalArgumentException("gender must be F or M");
+        }
+        this.gender = gender;
         this.visionCorrection = Objects.requireNonNull(visionCorrection, "visionCorrection must not be null");
     }
 

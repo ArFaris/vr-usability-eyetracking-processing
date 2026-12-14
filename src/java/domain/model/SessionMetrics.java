@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 public class SessionMetrics {
     private final int rawGazePoints;
@@ -12,9 +13,9 @@ public class SessionMetrics {
     private final int totalGazePoints;
     private final int totalEmotionPoints;
     private final GazePoint maxPupilPoint;
-    private final Map<Integer, Double> avgPupilPerAoi;
-    private final Map<Integer, Double> dwellTimePerAoi;
-    private final Set<Integer> visitedAoiIds;
+    private final Map<UUID, Double> avgPupilPerAoi;
+    private final Map<UUID, Double> dwellTimePerAoi;
+    private final Set<UUID> visitedAoiIds;
     private final Map<Integer, Integer> emotionsByCategory;
     private final EmotionCategory predominantCategory;
     private final int predominantCategoryDurationSec;
@@ -29,9 +30,9 @@ public class SessionMetrics {
             int totalGazePoints,
             int totalEmotionPoints,
             GazePoint maxPupilPoint,
-            Map<Integer, Double> avgPupilPerAoi,
-            Map<Integer, Double> dwellTimePerAoi,
-            Set<Integer> visitedAoiIds,
+            Map<UUID, Double> avgPupilPerAoi,
+            Map<UUID, Double> dwellTimePerAoi,
+            Set<UUID> visitedAoiIds,
             Map<Integer, Integer> emotionsByCategory,
             EmotionCategory predominantCategory,
             int predominantCategoryDurationSec,
@@ -76,15 +77,15 @@ public class SessionMetrics {
         return maxPupilPoint;
     }
 
-    public Map<Integer, Double> getAvgPupilPerAoi() {
+    public Map<UUID, Double> getAvgPupilPerAoi() {
         return Collections.unmodifiableMap(avgPupilPerAoi);
     }
 
-    public Map<Integer, Double> getDwellTimePerAoi() {
+    public Map<UUID, Double> getDwellTimePerAoi() {
         return Collections.unmodifiableMap(dwellTimePerAoi);
     }
 
-    public Set<Integer> getVisitedAoiIds() {
+    public Set<UUID> getVisitedAoiIds() {
         return Collections.unmodifiableSet(visitedAoiIds);
     }
 

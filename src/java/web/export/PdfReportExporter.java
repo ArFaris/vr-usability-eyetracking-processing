@@ -1,4 +1,4 @@
-package presentation.export;
+package web.export;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 import java.util.Objects;
 import javax.imageio.ImageIO;
 import domain.model.GazePoint;
@@ -93,28 +94,28 @@ public class PdfReportExporter implements ReportExporter {
         y = drawSectionHeader(g, "2. АНАЛИЗ ВЗГЛЯДА (GAZE & AOI)", leftX, y);
         GazePoint maxP = metrics.getMaxPupilPoint();
         if (maxP != null) {
-            String aoiIdStr = maxP.getAoi().map(a -> String.valueOf(a.getId())).orElse("None");
+            String aoiIdStr = maxP.getAoi().map(a -> a.getName()).orElse("None");
             String maxLine = String.format(Locale.US,
                     "• Максимальный зрачок: %.2f мм (Время: %s, Зона: %s)",
-                    maxP.getPupilSize(), maxP.getExactTime(), aoiIdStr);
+                    maxP.getPupilSize(), maxP.formatExactTime(), aoiIdStr);
             y = drawBulletLine(g, maxLine, leftX + 30, y, lineStep);
         }
 
         y = drawBulletLine(g, "• Средний зрачок по зонам:", leftX + 30, y, lineStep);
-        for (Map.Entry<Integer, Double> entry : metrics.getAvgPupilPerAoi().entrySet()) {
+        for (Map.Entry<UUID, Double> entry : metrics.getAvgPupilPerAoi().entrySet()) {
             String name = session.getApplication().findAoiById(entry.getKey())
                     .map(a -> a.getName()).orElse("Зона " + entry.getKey());
-            String line = String.format(Locale.US, "- Зона %d (%s): %.2f мм",
-                    entry.getKey(), name, entry.getValue());
+            String line = String.format(Locale.US, "- %s: %.2f мм",
+                    name, entry.getValue());
             y = drawBulletLine(g, line, leftX + 80, y, lineStep);
         }
 
         y = drawBulletLine(g, "• Общее время фиксации взгляда:", leftX + 30, y, lineStep);
-        for (Map.Entry<Integer, Double> entry : metrics.getDwellTimePerAoi().entrySet()) {
+        for (Map.Entry<UUID, Double> entry : metrics.getDwellTimePerAoi().entrySet()) {
             String name = session.getApplication().findAoiById(entry.getKey())
                     .map(a -> a.getName()).orElse("Зона " + entry.getKey());
-            String line = String.format(Locale.US, "- Зона %d (%s): %.2f сек.",
-                    entry.getKey(), name, entry.getValue());
+            String line = String.format(Locale.US, "- %s: %.2f сек.",
+                    name, entry.getValue());
             y = drawBulletLine(g, line, leftX + 80, y, lineStep);
         }
 

@@ -1,43 +1,59 @@
 package domain.model;
 
-import java.util.regex.Pattern;
+import java.time.Duration;
+import java.util.Locale;
+import java.util.UUID;
 
 public abstract class TelemetryRecord {
-    public static final Pattern TIME_PATTERN = Pattern.compile("^\\d{2}:\\d{2}$");
+    protected final UUID id;
+    protected final Duration exactTime;
 
-    protected final int id;
-    protected final String exactTime;
-
-    protected TelemetryRecord(int id, String exactTime) {
+    protected TelemetryRecord(UUID id, Duration exactTime) {
         this.id = id;
         this.exactTime = exactTime;
     }
 
-    public int getId() {
+    public UUID getId() {
         return id;
     }
 
-    public String getExactTime() {
+    public Duration getExactTime() {
         return exactTime;
     }
 
+    /** Whole elapsed seconds, retained for the original KT3 statistics. */
     public int getTimeInSeconds() {
         if (!hasValidTimestamp()) {
             return -1;
         }
-        String[] parts = exactTime.split(":");
-        int minutes = Integer.parseInt(parts[0]);
-        int seconds = Integer.parseInt(parts[1]);
-        return minutes * 60 + seconds;
+        return Math.toIntExact(exactTime.getSeconds());
+    }
+
+    /** Exact elapsed time for chart coordinates (including fractions). */
+    public double getElapsedSeconds() {
+        if (!hasValidTimestamp()) {
+            return -1;
+        }
+        return exactTime.getSeconds() + exactTime.getNano() / 1_000_000_000.0;
+    }
+
+    public String formatExactTime() {
+        if (!hasValidTimestamp()) {
+            return "Invalid";
+        }
+        long seconds = exactTime.getSeconds();
+        String result = String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60);
+        if (exactTime.getNano() != 0) {
+            String fraction = String.format(Locale.ROOT, "%09d", exactTime.getNano())
+                    .replaceFirst("0+$", "");
+            return result + "." + fraction;
+        }
+        return result;
     }
 
     protected boolean hasValidTimestamp() {
-        if (exactTime == null || !TIME_PATTERN.matcher(exactTime).matches()) {
-            return false;
-        }
-        String[] parts = exactTime.split(":");
-        int seconds = Integer.parseInt(parts[1]);
-        return seconds >= 0 && seconds < 60;
+        return exactTime != null && !exactTime.isNegative()
+                && exactTime.getSeconds() < Integer.MAX_VALUE;
     }
 
     public abstract boolean isValid();

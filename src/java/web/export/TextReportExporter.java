@@ -1,12 +1,14 @@
-package presentation.export;
+package web.export;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 import java.util.Objects;
 import domain.model.GazePoint;
 import domain.model.TestSession;
@@ -36,7 +38,7 @@ public class TextReportExporter implements ReportExporter {
         sb.append("  ИТОГОВЫЙ ОТЧЕТ: ЮЗАБИЛИТИ-ТЕСТИРОВАНИЕ VR (ТЕЛЕМЕТРИЯ)\n");
         sb.append("============================================================\n");
         sb.append("Сессия ID: ").append(session.getId()).append("\n");
-        sb.append("Дата обработки: ").append(session.getSessionDate().format(DATE_FMT)).append("\n");
+        sb.append("Дата сессии: ").append(session.getSessionDate().format(DATE_FMT)).append("\n");
         sb.append("VR-приложение: ").append(session.getApplication().getName())
           .append(" v").append(session.getApplication().getVersion()).append("\n");
         sb.append("Респондент: возраст ").append(session.getRespondent().getAge())
@@ -52,25 +54,25 @@ public class TextReportExporter implements ReportExporter {
         sb.append("2. АНАЛИЗ ВЗГЛЯДА (GAZE & AOI)\n");
         GazePoint maxP = metrics.getMaxPupilPoint();
         if (maxP != null) {
-            String aoiStr = maxP.getAoi().map(a -> String.valueOf(a.getId())).orElse("None");
+            String aoiStr = maxP.getAoi().map(a -> a.getName()).orElse("None");
             sb.append(String.format(Locale.US,
                     "   • Максимальный зрачок: %.2f мм (Время: %s, Зона: %s)%n",
-                    maxP.getPupilSize(), maxP.getExactTime(), aoiStr));
+                    maxP.getPupilSize(), maxP.formatExactTime(), aoiStr));
         }
         sb.append("   • Посещённые зоны (Set AOI ID): ").append(metrics.getVisitedAoiIds()).append("\n");
         sb.append("   • Средний зрачок по зонам:\n");
-        for (Map.Entry<Integer, Double> entry : metrics.getAvgPupilPerAoi().entrySet()) {
+        for (Map.Entry<UUID, Double> entry : metrics.getAvgPupilPerAoi().entrySet()) {
             String aoiName = session.getApplication().findAoiById(entry.getKey())
                     .map(a -> a.getName()).orElse("Неизвестная зона");
-            sb.append(String.format(Locale.US, "       - Зона %d (%s): %.2f мм%n",
-                    entry.getKey(), aoiName, entry.getValue()));
+            sb.append(String.format(Locale.US, "       - %s: %.2f мм%n",
+                    aoiName, entry.getValue()));
         }
         sb.append("   • Общее время фиксации взгляда:\n");
-        for (Map.Entry<Integer, Double> entry : metrics.getDwellTimePerAoi().entrySet()) {
+        for (Map.Entry<UUID, Double> entry : metrics.getDwellTimePerAoi().entrySet()) {
             String aoiName = session.getApplication().findAoiById(entry.getKey())
                     .map(a -> a.getName()).orElse("Неизвестная зона");
-            sb.append(String.format(Locale.US, "       - Зона %d (%s): %.2f сек.%n",
-                    entry.getKey(), aoiName, entry.getValue()));
+            sb.append(String.format(Locale.US, "       - %s: %.2f сек.%n",
+                    aoiName, entry.getValue()));
         }
         sb.append("\n");
 

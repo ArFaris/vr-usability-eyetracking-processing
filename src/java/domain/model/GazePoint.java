@@ -1,6 +1,8 @@
 package domain.model;
 
 import java.util.Locale;
+import java.time.Duration;
+import java.util.UUID;
 import java.util.Optional;
 
 public class GazePoint extends TelemetryRecord {
@@ -11,7 +13,7 @@ public class GazePoint extends TelemetryRecord {
     private final double pupilSize;
     private AreaOfInterest aoi;
 
-    public GazePoint(int id, String exactTime, int pointX, int pointY, double pupilSize, AreaOfInterest aoi) {
+    public GazePoint(UUID id, Duration exactTime, int pointX, int pointY, double pupilSize, AreaOfInterest aoi) {
         super(id, exactTime);
         this.pointX = pointX;
         this.pointY = pointY;
@@ -45,13 +47,13 @@ public class GazePoint extends TelemetryRecord {
 
     @Override
     public boolean isValid() {
-        return id > 0 && hasValidTimestamp() && pupilSize >= 0.0;
+        return id != null && hasValidTimestamp() && Double.isFinite(pupilSize) && pupilSize >= 0.0;
     }
 
     @Override
     public String describe() {
         String aoiLabel = (aoi != null) ? ("AOI #" + aoi.getId() + " (" + aoi.getName() + ")") : "None";
-        return String.format(Locale.US, "GazePoint{id=%d, time=%s, coords=(%d,%d), pupil=%.2f mm, aoi=%s}",
-                id, exactTime, pointX, pointY, pupilSize, aoiLabel);
+        return String.format(Locale.US, "GazePoint{id=%s, time=%s, coords=(%d,%d), pupil=%.2f mm, aoi=%s}",
+                id, formatExactTime(), pointX, pointY, pupilSize, aoiLabel);
     }
 }

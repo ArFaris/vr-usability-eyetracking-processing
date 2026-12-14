@@ -1,4 +1,4 @@
-package presentation.export;
+package web.export;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -10,12 +10,14 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
+import java.util.Comparator;
+import domain.model.AreaOfInterest;
 import javax.imageio.ImageIO;
 import domain.model.FacialExpressionEvent;
 import domain.model.GazePoint;
@@ -42,7 +44,7 @@ public class ChartVisualizer {
     }
 
     /**
-     * Генерация scatter plot динамики ширины зрачка по 3 зонам AOI.
+     * Генерация scatter plot динамики ширины зрачка по зонам AOI.
      */
     public String generatePupilChart(TestSession session, String outputPath) throws IOException {
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
@@ -57,10 +59,10 @@ public class ChartVisualizer {
 
         List<GazePoint> points = session.getGazePoints();
         int maxTime = 600;
-        double minPupil = 1.0;
+        double minPupil = 0.0;
         double maxPupil = 5.2;
         for (GazePoint pt : points) {
-            maxTime = Math.max(maxTime, pt.getTimeInSeconds());
+            maxTime = Math.max(maxTime, (int) Math.ceil(pt.getElapsedSeconds()));
             maxPupil = Math.max(maxPupil, pt.getPupilSize() + 0.3);
         }
 
@@ -69,43 +71,34 @@ public class ChartVisualizer {
                 "Время (сек)", "Ширина зрачка (мм)",
                 0, maxTime, minPupil, maxPupil, 6, 5);
 
-        Color cZone1 = new Color(33, 97, 220, 145);
-        Color cZone2 = new Color(214, 48, 49, 145);
-        Color cZone3 = new Color(39, 174, 96, 145);
+        List<AreaOfInterest> zones = session.getApplication().getAreasOfInterest();
+        Map<UUID, Color> zoneColors = new LinkedHashMap<>();
+        List<String> legendLabels = new ArrayList<>();
+        List<Color> legendColors = new ArrayList<>();
+        for (int i = 0; i < zones.size(); i++) {
+            AreaOfInterest zone = zones.get(i);
+            Color color = seriesColor(i);
+            zoneColors.put(zone.getId(), color);
+            legendLabels.add(zone.getName());
+            legendColors.add(color);
+        }
 
         for (GazePoint pt : points) {
             if (!pt.getAoi().isPresent()) {
                 continue;
             }
-            int aoiId = pt.getAoi().get().getId();
-            int px = padLeft + (int) Math.round(((double) pt.getTimeInSeconds() / maxTime) * plotW);
-            int py = padTop + plotH - (int) Math.round(((pt.getPupilSize() - minPupil) / (maxPupil - minPupil)) * plotH);
-
-            if (aoiId == 1) {
-                g.setColor(cZone1);
-                g.fillOval(px - 3, py - 3, 6, 6);
-            } else if (aoiId == 2) {
-                g.setColor(cZone2);
-                g.fillRect(px - 3, py - 3, 6, 6);
-            } else if (aoiId == 3) {
-                g.setColor(cZone3);
-                int[] xs = {px, px - 3, px + 3};
-                int[] ys = {py - 3, py + 3, py + 3};
-                g.fillPolygon(xs, ys, 3);
+            UUID aoiId = pt.getAoi().get().getId();
+            Color color = zoneColors.get(aoiId);
+            if (color == null) {
+                continue;
             }
+            int px = padLeft + (int) Math.round((pt.getElapsedSeconds() / maxTime) * plotW);
+            int py = padTop + plotH - (int) Math.round(((pt.getPupilSize() - minPupil) / (maxPupil - minPupil)) * plotH);
+            g.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 145));
+            g.fillOval(px - 3, py - 3, 6, 6);
         }
 
-        List<String> legendLabels = Arrays.asList(
-                "Зона 1 (Спидометр)",
-                "Зона 2 (Зеркало заднего вида)",
-                "Зона 3 (Дорога)"
-        );
-        List<Color> legendColors = Arrays.asList(
-                new Color(33, 97, 220),
-                new Color(214, 48, 49),
-                new Color(39, 174, 96)
-        );
-        drawLegend(g, padLeft + plotW - 265, padTop + 14, 250, legendLabels, legendColors);
+        drawLegend(g, padLeft + plotW - 305, padTop + 14, 295, legendLabels, legendColors);
 
         g.dispose();
         ImageIO.write(img, "png", new File(outputPath));
@@ -113,7 +106,7 @@ public class ChartVisualizer {
     }
 
     /**
-     * Генерация единого графика динамики 4 категорий эмоций.
+     * Генерация единого графика динамики категорий эмоций.
      */
     public String generateEmotionChart(TestSession session, String outputPath) throws IOException {
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
@@ -129,7 +122,7 @@ public class ChartVisualizer {
         List<FacialExpressionEvent> events = session.getFacialEvents();
         int maxTime = 600;
         for (FacialExpressionEvent ev : events) {
-            maxTime = Math.max(maxTime, ev.getTimeInSeconds());
+            maxTime = Math.max(maxTime, (int) Math.ceil(ev.getElapsedSeconds()));
         }
 
         double minY = -0.05;
@@ -140,7 +133,7 @@ public class ChartVisualizer {
                 0, maxTime, minY, maxY, 6, 5);
 
         Map<Integer, List<FacialExpressionEvent>> byCategory = new LinkedHashMap<>();
-        List<Integer> order = Arrays.asList(10, 20, 30, 40);
+        List<Integer> order = new ArrayList<>(dictionaries.getCategories().keySet());
         for (int catId : order) {
             byCategory.put(catId, new ArrayList<>());
         }
@@ -152,10 +145,9 @@ public class ChartVisualizer {
         }
 
         Map<Integer, Color> catColors = new LinkedHashMap<>();
-        catColors.put(10, new Color(39, 174, 96));   // Joy - Green
-        catColors.put(20, new Color(41, 128, 185));  // Sadness - Blue
-        catColors.put(30, new Color(214, 48, 49));   // Anger - Red
-        catColors.put(40, new Color(142, 68, 173));  // Fear - Purple
+        for (int i = 0; i < order.size(); i++) {
+            catColors.put(order.get(i), seriesColor(i));
+        }
 
         g.setStroke(new BasicStroke(2.2f));
         List<String> legendLabels = new ArrayList<>();
@@ -166,6 +158,7 @@ public class ChartVisualizer {
             if (catEvents.isEmpty()) {
                 continue;
             }
+            catEvents.sort(Comparator.comparing(FacialExpressionEvent::getExactTime));
             Color color = catColors.get(catId);
             g.setColor(color);
             legendLabels.add(dictionaries.getCategoryById(catId).getName());
@@ -174,7 +167,7 @@ public class ChartVisualizer {
             int prevX = -1;
             int prevY = -1;
             for (FacialExpressionEvent ev : catEvents) {
-                int px = padLeft + (int) Math.round(((double) ev.getTimeInSeconds() / maxTime) * plotW);
+                int px = padLeft + (int) Math.round((ev.getElapsedSeconds() / maxTime) * plotW);
                 int py = padTop + plotH - (int) Math.round(((ev.getIntensity() - minY) / (maxY - minY)) * plotH);
                 if (prevX >= 0) {
                     g.drawLine(prevX, prevY, px, py);
@@ -190,6 +183,17 @@ public class ChartVisualizer {
         g.dispose();
         ImageIO.write(img, "png", new File(outputPath));
         return outputPath;
+    }
+
+    private Color seriesColor(int index) {
+        Color[] palette = {
+                new Color(33, 97, 220), new Color(214, 48, 49),
+                new Color(39, 174, 96), new Color(142, 68, 173)
+        };
+        if (index < palette.length) {
+            return palette[index];
+        }
+        return Color.getHSBColor((float) ((index * 0.61803398875) % 1), 0.8f, 0.75f);
     }
 
     private Graphics2D createConfiguredGraphics(BufferedImage img) {

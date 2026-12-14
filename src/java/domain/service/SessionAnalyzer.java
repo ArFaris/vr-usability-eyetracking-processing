@@ -3,12 +3,17 @@ package domain.service;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.UUID;
+import domain.model.SessionMetrics;
+import domain.model.AnalysisResult;
 import domain.model.AreaOfInterest;
 import domain.model.Emotion;
 import domain.model.EmotionCategory;
@@ -16,7 +21,6 @@ import domain.model.FacialExpressionEvent;
 import domain.model.GazePoint;
 import domain.model.TestSession;
 import domain.model.VRApplication;
-import domain.model.SessionMetrics;
 
 public class SessionAnalyzer {
     public static final int DEFAULT_GAZE_RATE_HZ = 10;
@@ -35,6 +39,45 @@ public class SessionAnalyzer {
 
     public int getGazeRateHz() {
         return gazeRateHz;
+    }
+
+    /** Checks persisted telemetry before either algorithm can change the session. */
+    public void validateSession(TestSession session) {
+        Objects.requireNonNull(session, "session");
+        Set<UUID> gazeIds = new HashSet<>();
+        for (GazePoint point : session.getGazePoints()) {
+            if (!point.isValid() || !gazeIds.add(point.getId())) {
+                throw new IllegalArgumentException("Invalid or duplicate gaze point: " + point.getId());
+            }
+            if (point.getAoi().isPresent()
+                    && session.getApplication().findAoiById(point.getAoi().get().getId()).isEmpty()) {
+                throw new IllegalArgumentException("AOI belongs to another application: " + point.getId());
+            }
+        }
+        Set<UUID> eventIds = new HashSet<>();
+        for (FacialExpressionEvent event : session.getFacialEvents()) {
+            if (!event.isValid() || !eventIds.add(event.getId())
+                    || dictionaries.getEmotionById(event.getEmotion().getId()) == null
+                    || dictionaries.getEmotionById(event.getEmotion().getId()).getCategory().getId()
+                       != event.getEmotion().getCategory().getId()) {
+                throw new IllegalArgumentException("Invalid or duplicate facial event: " + event.getId());
+            }
+        }
+    }
+
+    /** Orchestration of the two separate KT2/KT3 algorithms and metric calculation. */
+    public AnalysisResult analyze(TestSession session) {
+        validateSession(session);
+        int rawCount = session.getGazePoints().size();
+        Set<UUID> removedIds = new LinkedHashSet<>();
+        for (GazePoint point : session.getGazePoints()) {
+            if (point.isBlink()) {
+                removedIds.add(point.getId());
+            }
+        }
+        int removed = filterBlinks(session);
+        assignAoi(session);
+        return new AnalysisResult(calculateMetrics(session, rawCount, removed), removedIds);
     }
 
     /**
@@ -59,7 +102,13 @@ public class SessionAnalyzer {
     public void assignAoi(TestSession session) {
         VRApplication app = session.getApplication();
         for (GazePoint pt : session.getGazePoints()) {
-            if (!pt.getAoi().isPresent()) {
+            AreaOfInterest existing = pt.getAoi()
+                    .flatMap(aoi -> app.findAoiById(aoi.getId()))
+                    .filter(aoi -> aoi.containsPoint(pt.getPointX(), pt.getPointY()))
+                    .orElse(null);
+            if (existing != null) {
+                pt.setAoi(existing);
+            } else {
                 AreaOfInterest matched = app.findAoiByCoords(pt.getPointX(), pt.getPointY()).orElse(null);
                 pt.setAoi(matched);
             }
@@ -77,23 +126,23 @@ public class SessionAnalyzer {
                 .max(Comparator.comparingDouble(GazePoint::getPupilSize))
                 .orElse(null);
 
-        Map<Integer, Double> pupilSums = new TreeMap<>();
-        Map<Integer, Integer> aoiCounts = new TreeMap<>();
-        Set<Integer> visitedAois = new TreeSet<>();
+        Map<UUID, Double> pupilSums = new TreeMap<>();
+        Map<UUID, Integer> aoiCounts = new TreeMap<>();
+        Set<UUID> visitedAois = new TreeSet<>();
 
         for (GazePoint pt : gazePoints) {
             if (pt.getAoi().isPresent()) {
-                int aoiId = pt.getAoi().get().getId();
+                UUID aoiId = pt.getAoi().get().getId();
                 visitedAois.add(aoiId);
                 pupilSums.put(aoiId, pupilSums.getOrDefault(aoiId, 0.0) + pt.getPupilSize());
                 aoiCounts.put(aoiId, aoiCounts.getOrDefault(aoiId, 0) + 1);
             }
         }
 
-        Map<Integer, Double> avgPupilPerAoi = new LinkedHashMap<>();
-        Map<Integer, Double> dwellTimePerAoi = new LinkedHashMap<>();
-        for (Map.Entry<Integer, Integer> entry : aoiCounts.entrySet()) {
-            int aoiId = entry.getKey();
+        Map<UUID, Double> avgPupilPerAoi = new LinkedHashMap<>();
+        Map<UUID, Double> dwellTimePerAoi = new LinkedHashMap<>();
+        for (Map.Entry<UUID, Integer> entry : aoiCounts.entrySet()) {
+            UUID aoiId = entry.getKey();
             int count = entry.getValue();
             avgPupilPerAoi.put(aoiId, round2(pupilSums.get(aoiId) / count));
             dwellTimePerAoi.put(aoiId, round2((double) count / gazeRateHz));
@@ -104,7 +153,7 @@ public class SessionAnalyzer {
         Map<Integer, Integer> emotionDurations = new TreeMap<>();
 
         List<FacialExpressionEvent> sortedEvents = new ArrayList<>(events);
-        sortedEvents.sort(Comparator.comparingInt(FacialExpressionEvent::getTimeInSeconds));
+        sortedEvents.sort(Comparator.comparing(FacialExpressionEvent::getExactTime));
 
         FacialExpressionEvent peakEvent = null;
         for (int i = 0; i < sortedEvents.size(); i++) {

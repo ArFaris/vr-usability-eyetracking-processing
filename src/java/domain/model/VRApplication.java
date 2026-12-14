@@ -52,9 +52,9 @@ public class VRApplication {
         return Optional.empty();
     }
 
-    public Optional<AreaOfInterest> findAoiById(int aoiId) {
+    public Optional<AreaOfInterest> findAoiById(UUID aoiId) {
         for (AreaOfInterest aoi : areasOfInterest) {
-            if (aoi.getId() == aoiId) {
+            if (aoi.getId().equals(aoiId)) {
                 return Optional.of(aoi);
             }
         }
