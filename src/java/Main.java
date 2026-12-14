@@ -3,17 +3,17 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
-import export.ChartVisualizer;
-import export.PdfReportExporter;
-import export.ReportExporter;
-import export.TextReportExporter;
-import model.Respondent;
-import model.TestSession;
-import model.VRApplication;
-import service.JsonTelemetryLoader;
-import service.SessionAnalyzer;
-import service.SessionMetrics;
-import service.TelemetryDictionaries;
+import presentation.export.ChartVisualizer;
+import presentation.export.PdfReportExporter;
+import presentation.export.ReportExporter;
+import presentation.export.TextReportExporter;
+import domain.model.Respondent;
+import domain.model.TestSession;
+import domain.model.VRApplication;
+import datasource.JsonTelemetryLoader;
+import domain.service.SessionAnalyzer;
+import domain.model.SessionMetrics;
+import domain.service.TelemetryDictionaries;
 
 public class Main {
     public static final String DEFAULT_INPUT_FILE = "src/session_1042_telemetry.json";

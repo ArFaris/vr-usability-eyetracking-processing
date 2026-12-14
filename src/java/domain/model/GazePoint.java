@@ -1,4 +1,4 @@
-package model;
+package domain.model;
 
 import java.util.Locale;
 import java.util.Optional;

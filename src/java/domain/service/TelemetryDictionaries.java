@@ -1,13 +1,13 @@
-package service;
+package domain.service;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import model.AreaOfInterest;
-import model.Emotion;
-import model.EmotionCategory;
+import domain.model.AreaOfInterest;
+import domain.model.Emotion;
+import domain.model.EmotionCategory;
 
 public class TelemetryDictionaries {
     private final Map<Integer, EmotionCategory> categories;

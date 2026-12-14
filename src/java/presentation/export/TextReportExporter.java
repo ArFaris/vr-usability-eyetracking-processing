@@ -1,18 +1,17 @@
-package export;
+package presentation.export;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-import model.GazePoint;
-import model.TestSession;
-import service.SessionMetrics;
-import service.TelemetryDictionaries;
+import domain.model.GazePoint;
+import domain.model.TestSession;
+import domain.model.SessionMetrics;
+import domain.service.TelemetryDictionaries;
 import java.nio.file.Paths;
 
 public class TextReportExporter implements ReportExporter {

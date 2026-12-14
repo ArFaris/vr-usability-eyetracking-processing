@@ -1,9 +1,9 @@
-package export;
+package presentation.export;
 
 import java.io.IOException;
 import java.util.List;
-import model.TestSession;
-import service.SessionMetrics;
+import domain.model.TestSession;
+import domain.model.SessionMetrics;
 
 public interface ReportExporter {
     String getFormatName();

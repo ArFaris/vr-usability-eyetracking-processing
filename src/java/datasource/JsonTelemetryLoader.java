@@ -1,4 +1,4 @@
-package service;
+package datasource;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
@@ -12,14 +12,15 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import model.AreaOfInterest;
-import model.Emotion;
-import model.FacialExpressionEvent;
-import model.GazePoint;
-import model.Respondent;
-import model.TelemetryRecord;
-import model.TestSession;
-import model.VRApplication;
+import domain.model.AreaOfInterest;
+import domain.model.Emotion;
+import domain.model.FacialExpressionEvent;
+import domain.model.GazePoint;
+import domain.model.Respondent;
+import domain.model.TelemetryRecord;
+import domain.model.TestSession;
+import domain.model.VRApplication;
+import domain.service.TelemetryDictionaries;
 
 public class JsonTelemetryLoader {
     private final TelemetryDictionaries dictionaries;

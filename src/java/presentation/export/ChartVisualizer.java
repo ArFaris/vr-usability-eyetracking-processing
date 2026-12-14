@@ -1,4 +1,4 @@
-package export;
+package presentation.export;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -17,10 +17,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import javax.imageio.ImageIO;
-import model.FacialExpressionEvent;
-import model.GazePoint;
-import model.TestSession;
-import service.TelemetryDictionaries;
+import domain.model.FacialExpressionEvent;
+import domain.model.GazePoint;
+import domain.model.TestSession;
+import domain.service.TelemetryDictionaries;
 
 public class ChartVisualizer {
     private final int width;

@@ -1,4 +1,4 @@
-package export;
+package presentation.export;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -17,10 +17,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import javax.imageio.ImageIO;
-import model.GazePoint;
-import model.TestSession;
-import service.SessionMetrics;
-import service.TelemetryDictionaries;
+import domain.model.GazePoint;
+import domain.model.TestSession;
+import domain.model.SessionMetrics;
+import domain.service.TelemetryDictionaries;
 
 public class PdfReportExporter implements ReportExporter {
     public static final int A4_PIXEL_WIDTH = 1240;

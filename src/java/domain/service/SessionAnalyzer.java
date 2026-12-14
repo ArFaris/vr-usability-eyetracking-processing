@@ -1,4 +1,4 @@
-package service;
+package domain.service;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -9,13 +9,14 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import model.AreaOfInterest;
-import model.Emotion;
-import model.EmotionCategory;
-import model.FacialExpressionEvent;
-import model.GazePoint;
-import model.TestSession;
-import model.VRApplication;
+import domain.model.AreaOfInterest;
+import domain.model.Emotion;
+import domain.model.EmotionCategory;
+import domain.model.FacialExpressionEvent;
+import domain.model.GazePoint;
+import domain.model.TestSession;
+import domain.model.VRApplication;
+import domain.model.SessionMetrics;
 
 public class SessionAnalyzer {
     public static final int DEFAULT_GAZE_RATE_HZ = 10;
