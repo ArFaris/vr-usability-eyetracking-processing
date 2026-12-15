@@ -71,3 +71,5 @@ Thumbs.db
 !src/session_1042_telemetry.json
 !docs/*/*.pdf
 !lib/gson-2.11.0.jar
+
+.env
