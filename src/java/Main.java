@@ -69,10 +69,10 @@ public class Main {
         ChartVisualizer visualizer = new ChartVisualizer(1200, 500, dictionaries);
         String pupil = visualizer.generatePupilChart(session, "pupil_dynamics.png");
         String emotions = visualizer.generateEmotionChart(session, "emotion_categories.png");
-        List<String> charts = List.of(pupil, emotions);
-        List<ReportExporter> exporters = List.of(
+        List<String> charts = java.util.Arrays.asList(pupil, emotions);
+        List<ReportExporter> exporters = java.util.Arrays.asList(
                 new PdfReportExporter(dictionaries), new TextReportExporter(dictionaries));
-        List<String> outputs = List.of("final_report.pdf", "final_report.txt");
+        List<String> outputs = java.util.Arrays.asList("final_report.pdf", "final_report.txt");
         for (int i = 0; i < exporters.size(); i++) {
             exporters.get(i).export(session, metrics, charts, outputs.get(i));
             System.out.println("[+] Отчёт сформирован: " + outputs.get(i));

@@ -10,7 +10,7 @@ public final class Database {
     }
 
     public static Connection getConnection() throws SQLException {
-        Path path = Path.of(System.getProperty("db.env", ".env"));
+        Path path = java.nio.file.Paths.get(System.getProperty("db.env", ".env"));
         DatabaseConfig config = DatabaseConfig.load(path);
         try {
             Class.forName("org.postgresql.Driver");

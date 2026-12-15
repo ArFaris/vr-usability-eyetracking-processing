@@ -10,7 +10,7 @@ public final class AnalysisResult {
 
     public AnalysisResult(SessionMetrics metrics, Set<UUID> removedBlinkIds) {
         this.metrics = metrics;
-        this.removedBlinkIds = Set.copyOf(removedBlinkIds);
+        this.removedBlinkIds = java.util.Collections.unmodifiableSet(new java.util.LinkedHashSet<>(removedBlinkIds));
     }
 
     public SessionMetrics getMetrics() { return metrics; }

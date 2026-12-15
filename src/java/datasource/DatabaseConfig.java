@@ -67,7 +67,7 @@ public final class DatabaseConfig {
 
     private static String require(Map<String, String> values, String key, boolean allowEmpty) throws SQLException {
         String value = values.get(key);
-        if (value == null || (!allowEmpty && value.isBlank())) {
+        if (value == null || (!allowEmpty && value.trim().isEmpty())) {
             throw new SQLException("Missing database setting: " + key);
         }
         return value;

@@ -50,7 +50,7 @@ public class SessionAnalyzer {
                 throw new IllegalArgumentException("Invalid or duplicate gaze point: " + point.getId());
             }
             if (point.getAoi().isPresent()
-                    && session.getApplication().findAoiById(point.getAoi().get().getId()).isEmpty()) {
+                    && !session.getApplication().findAoiById(point.getAoi().get().getId()).isPresent()) {
                 throw new IllegalArgumentException("AOI belongs to another application: " + point.getId());
             }
         }
