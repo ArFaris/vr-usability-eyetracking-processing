@@ -38,9 +38,9 @@ public class JsonTelemetryLoader {
             throw new IllegalArgumentException("Ошибка синтаксиса JSON: " + ex.getMessage(), ex);
         }
 
-        if (payload == null || payload.gazeData == null || payload.emotionData == null) {
+        if (payload == null || payload.gazeData == null) {
             throw new IllegalArgumentException(
-                    "Критическая ошибка валидации: отсутствуют массивы gaze_data или emotion_data.");
+                    "Критическая ошибка валидации: отсутствует массив gaze_data.");
         }
 
         TestSession session = new TestSession(UUID.randomUUID(), respondent, application, LocalDateTime.now());
@@ -52,15 +52,17 @@ public class JsonTelemetryLoader {
             }
         }
 
-        for (RawEmotionEvent raw : payload.emotionData) {
-            FacialExpressionEvent event = toEmotionEvent(raw);
-            if (validateRecord(event)) {
-                session.addFacialEvent(event);
+        if (payload.emotionData != null) {
+            for (RawEmotionEvent raw : payload.emotionData) {
+                FacialExpressionEvent event = toEmotionEvent(raw);
+                if (validateRecord(event)) {
+                    session.addFacialEvent(event);
+                }
             }
         }
 
-        if (session.getGazePoints().isEmpty() || session.getFacialEvents().isEmpty()) {
-            throw new IllegalArgumentException("Критическая ошибка валидации: валидные данные отсутствуют.");
+        if (session.getGazePoints().isEmpty()) {
+            throw new IllegalArgumentException("Критическая ошибка валидации: валидные точки взгляда отсутствуют.");
         }
 
         return session;
