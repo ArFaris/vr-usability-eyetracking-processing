@@ -1,5 +1,4 @@
 import java.io.IOException;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
@@ -15,10 +14,9 @@ import service.JsonTelemetryLoader;
 import service.SessionAnalyzer;
 import service.SessionMetrics;
 import service.TelemetryDictionaries;
-import java.nio.file.Paths;
 
 public class Main {
-    public static final String DEFAULT_INPUT_FILE = "session_1042_telemetry.json";
+    public static final String DEFAULT_INPUT_FILE = "src/session_1042_telemetry.json";
 
     public static void main(String[] args) {
         System.setProperty("java.awt.headless", "true");
