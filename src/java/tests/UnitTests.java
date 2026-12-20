@@ -1,7 +1,5 @@
 package tests;
 
-import java.nio.file.Path;
-
 public final class UnitTests {
     public static void main(String[] args) {
         System.setProperty("java.awt.headless", "true");
