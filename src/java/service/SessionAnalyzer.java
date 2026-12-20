@@ -102,9 +102,12 @@ public class SessionAnalyzer {
         Map<Integer, Integer> categoryDurations = new TreeMap<>();
         Map<Integer, Integer> emotionDurations = new TreeMap<>();
 
+        List<FacialExpressionEvent> sortedEvents = new ArrayList<>(events);
+        sortedEvents.sort(Comparator.comparingInt(FacialExpressionEvent::getTimeInSeconds));
+
         FacialExpressionEvent peakEvent = null;
-        for (int i = 0; i < events.size(); i++) {
-            FacialExpressionEvent current = events.get(i);
+        for (int i = 0; i < sortedEvents.size(); i++) {
+            FacialExpressionEvent current = sortedEvents.get(i);
             Emotion emotion = current.getEmotion();
             int categoryId = emotion.getCategory().getId();
             int emotionId = emotion.getId();
@@ -116,8 +119,8 @@ public class SessionAnalyzer {
             }
 
             int durationSec;
-            if (i + 1 < events.size()) {
-                int delta = events.get(i + 1).getTimeInSeconds() - current.getTimeInSeconds();
+            if (i + 1 < sortedEvents.size()) {
+                int delta = sortedEvents.get(i + 1).getTimeInSeconds() - current.getTimeInSeconds();
                 durationSec = Math.max(1, delta);
             } else {
                 durationSec = LAST_EVENT_DEFAULT_DURATION_SEC;
