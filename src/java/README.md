@@ -1,94 +1,63 @@
-# КТ4. Анализ VR-телеметрии
+# Анализ VR-телеметрии на Java
 
-Из корня архива или репозитория, Windows Git Bash. Целевая версия — JDK 8
-(javac 1.8, java 1.8), PostgreSQL 14–17, pgJDBC 42.7.8 для Java 8+.
-Сборка — javac без Maven. На Linux заменить ; на : в classpath.
-Скрипт тестирования использует Bash 4.4+. Кодировка файлов UTF-8.
-Для проверки и демонстрации используйте **отдельную пустую базу**. Не запускайте
-seed.sql повторно на заполненной базе. В DBeaver можно выполнить скрипты
-целиком последовательно на новой БД вместо использования psql.
+После распаковки архива откройте Git Bash в папке `src/java`. Все команды ниже выполняйте из этой папки в одном окне терминала.
 
-## Подготовка
+Для запуска нужны JDK 8, PostgreSQL и драйвер pgJDBC. Интеграционные тесты пройдены на PostgreSQL 18.
 
-```bash
-java -version
-javac -version
-mkdir -p lib out
-# Если совместимый драйвер уже есть, пропустите загрузку.
-curl -fL https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.8/postgresql-42.7.8.jar -o lib/postgresql-42.7.8.jar
-createdb -h localhost -U postgres -E UTF8 vr_kt4
-export PGCLIENTENCODING=UTF8
-psql -h localhost -U postgres -d vr_kt4 -v ON_ERROR_STOP=1 -f db/schema.sql
-psql -h localhost -U postgres -d vr_kt4 -v ON_ERROR_STOP=1 -f db/seed.sql
-```
+## Подготовка базы данных
 
-Создайте локальный .env в корне, подставьте пароль своей учетной записи.
-Не публикуйте файл. Добавьте .env и out/ в .gitignore. Чтение простых строк
-KEY=value реализует DatabaseConfig, dotenv-java не нужен. Для другого пути
-укажите -Ddb.env=src/java/.env перед -cp, у скрипта — вторым аргументом.
+В DBeaver создайте пустую базу `eyetracking`. Подключитесь к ней и выполните сначала `../../db/schema.sql`, затем `../../db/seed.sql`. Если база уже подготовлена, пропустите этот шаг.
+
+Создайте файл `.env` в корне проекта, рядом с папками `db` и `src`. Из папки `src/java` путь к нему — `../../.env`. Укажите свои данные подключения. Не добавляйте файл в Git.
 
 ```dotenv
-DB_URL=jdbc:postgresql://localhost:5432/vr_kt4
+DB_URL=jdbc:postgresql://localhost:5432/eyetracking
 DB_USER=postgres
-DB_PASSWORD=замените_локально
+DB_PASSWORD=ваш_пароль
 ```
 
-## Сборка и сквозной пример
+Если драйвера PostgreSQL нет в `lib` или `../../lib`, скачайте его:
+
+```bash
+mkdir -p lib
+curl -fL https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.8/postgresql-42.7.8.jar -o lib/postgresql-42.7.8.jar
+```
+
+## Сборка и запуск
+
+Скомпилируйте программу, проверьте подключение и выведите список сессий:
 
 ```bash
 mkdir -p out
-javac -source 8 -target 8 -encoding UTF-8 -d out $(find src/java -name '*.java')
-CP='out;lib/*;src/java/lib/*'
-ID=00000000-0000-4000-8000-000000001042
-java -cp "$CP" datasource.ConnectionCheck
-java -cp "$CP" Main --list
-java -Dfile.encoding=UTF-8 -cp "$CP" Main "$ID" --preview
-psql -h localhost -U postgres -d vr_kt4 -f db/queries.sql
-java -Dfile.encoding=UTF-8 -cp "$CP" Main "$ID"
-psql -h localhost -U postgres -d vr_kt4 -f db/queries.sql
-java -Dfile.encoding=UTF-8 -cp "$CP" Main "$ID" --preview
-java -cp "$CP" tests.AnalysisBenchmark
+javac -encoding UTF-8 -d out Main.java $(find datasource domain web tests -name '*.java')
+CP='out;lib/*;../../lib/*'
+java -Ddb.env=../../.env -cp "$CP" datasource.ConnectionCheck
+java -Ddb.env=../../.env -cp "$CP" Main --list
 ```
 
-В БД три случайные сессии по 6000 точек и контрольная с пятью точками.
-До записи запрос № 2: 5/1/0/5. После: 4/0/3/1. Три точки с назначенной
-зоной относятся к двум различным зонам. Первый запуск без --preview физически
-удаляет одно моргание и записывает AOI. После перезапуска ожидаются 4 точки,
-0 новых морганий и те же AOI. Запросы 6–7 не должны вернуть строк после записи.
-Восстановление: создать новую пустую БД, повторить schema.sql и seed.sql,
-изменить DB_URL. Случайные данные будут другими, контрольная сессия — той же.
-При каждом экспорте final_report.txt, final_report.pdf, pupil_dynamics.png и
-emotion_categories.png перезаписываются. Сохраните копии перед повторным запуском.
-Экспорт выполняется после COMMIT. При ошибке экспорта запись уже зафиксирована.
-
-## Тестирование
+Обработайте контрольную сессию без записи в базу:
 
 ```bash
-bash src/java/run_tests.sh unit
-bash src/java/run_tests.sh integration
-# или оба набора
-bash src/java/run_tests.sh all
+java -Ddb.env=../../.env -Dfile.encoding=UTF-8 -cp "$CP" Main 00000000-0000-4000-8000-000000001042 --preview
 ```
 
-Исходники проверок в src/java/tests, протокол в tests/test_cases.md.
-Скрипт создает out/kt4-tests/{unit_results.txt,integration_results.txt} и
-подкаталог artifacts. Ошибка возвращает ненулевой код.
-Для integration достаточно схемы и прав на таблицы и последовательности.
-Тесты создают свои строки, очищают их в конце, но счетчики identity продвигаются.
-При аварийном завершении используйте новую тестовую БД. Для проверки сохранения
-именно после перезапуска JVM повторите сквозной пример, а не только DB18.
+Пример вывода для исходных данных:
 
-## Устройство
+```text
+[*] Фильтрация: удалено морганий 1, осталось точек 4
+[*] AOI: посещено зон 2
+```
 
-Main связывает datasource (JDBC, параметры, мапперы, репозитории), domain
-(модели и SessionAnalyzer) и web/export (графики и экспорт, без HTTP-сервера).
-Источник — PostgreSQL вместо JSON. filterBlinks и assignAoi выполняются в Java.
-Уже присвоенная геометрически корректная зона сохраняется; для новой точки
-выбирается первая подходящая зона в порядке координат, названия и UUID.
-Время фиксации — число отсчетов / 10 Гц, не длительность уникальных секунд.
-Эмоции: разность целых секунд, минимум 1 с, последняя длится 1 с.
-Месяцы и годы в interval не используются. Справочники читаются из БД.
+Чтобы удалить из базы точку моргания и сохранить зоны интереса, повторите команду без `--preview`. Оба режима создают в папке запуска файлы `final_report.pdf`, `final_report.txt`, `pupil_dynamics.png` и `emotion_categories.png`. При повторном запуске файлы перезаписываются.
 
-Фактическая проверка: OpenJDK 21, -source 8 -target 8, 49 локальных проверок.
-Проверка на самой JDK 8 и 20 сценариев PostgreSQL требуют запуска в целевой
-среде. Файлы драйвера, пароль, скомпилированные классы не включены.
+## Проверка
+
+После сохранения выполните `../../db/queries.sql` в DBeaver. Второй запрос должен показать 4 точки, 0 морганий, 3 точки с зоной и 1 без зоны. При повторной обработке значения не меняются.
+
+Для запуска всех тестов выполните:
+
+```bash
+bash run_tests.sh all
+```
+
+Тесты из папки `tests` создают отдельную сессию и удаляют её после проверки. Результаты приведены в [протоколе тестирования](../../tests/test_cases.md).
