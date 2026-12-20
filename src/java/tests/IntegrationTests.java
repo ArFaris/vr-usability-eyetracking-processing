@@ -10,13 +10,11 @@ import java.sql.SQLException;
 import java.time.Duration;
 import java.util.*;
 
-/** Run only against a PostgreSQL database initialized with the KT4 schema. */
 public final class IntegrationTests {
     @FunctionalInterface
     private interface SqlAction { void run(Connection connection) throws SQLException; }
 
     public static void main(String[] args) throws Exception {
-        // Stop before fixture creation if connection or schema is unavailable.
         try (Connection c = Database.getConnection()) {
             if (!c.isValid(5)) throw new SQLException("Invalid connection");
             System.out.println("PostgreSQL connected: " + c.getCatalog());
@@ -69,8 +67,12 @@ public final class IntegrationTests {
                 f.insertGaze(c, UUID.randomUUID(), 0, 0, 3, "0 seconds", UUID.randomUUID())));
         s.check("DB09", "UNIQUE name+version", "23505", () -> rejected(c ->
                 DatabaseFixture.execute(c, "insert into vr_application(name,version) values (?, '1.0')", f.appName)));
-        s.check("DB10", "RESTRICT — нельзя удалить связанного респондента", "23001", () -> rejected(c ->
-                DatabaseFixture.execute(c, "delete from respondent where id = ?", f.respondent)));
+        try (Connection c = Database.getConnection()) {
+            int major = c.getMetaData().getDatabaseMajorVersion();
+            String expectedState = restrictState(major);
+            s.check("DB10", "PostgreSQL " + major + ": RESTRICT, респондент и связь сохранены",
+                    Arrays.asList(expectedState, 1), () -> checkRestrict(c, f));
+        }
         s.check("DB11", "CHECK age 1..120", "23514", () -> rejected(c ->
                 DatabaseFixture.execute(c, "insert into respondent(age,gender,vision_correction) values (121,'F','none')")));
 
@@ -153,6 +155,31 @@ public final class IntegrationTests {
 
     private static TestSession load(JdbcTestSessionRepository repo, DatabaseFixture f) throws SQLException {
         return repo.findById(f.session).orElseThrow(java.util.NoSuchElementException::new);
+    }
+
+    static String restrictState(int major) {
+        return major >= 18 ? "23001" : "23503";
+    }
+
+    static List<Object> checkRestrict(Connection c, DatabaseFixture f) throws SQLException {
+        c.setAutoCommit(false);
+        try {
+            java.sql.Savepoint beforeDelete = c.setSavepoint();
+            String actualState;
+            try {
+                DatabaseFixture.execute(c, "delete from respondent where id = ?", f.respondent);
+                actualState = "DELETE succeeded";
+            } catch (SQLException ex) {
+                actualState = ex.getSQLState();
+                c.rollback(beforeDelete);
+            }
+            int linked = DatabaseFixture.identity(c,
+                    "select count(*) from respondent r join test_session s on s.respondent_id = r.id "
+                    + "where r.id = ? and s.id = ?", f.respondent, f.session);
+            return Arrays.<Object>asList(actualState, linked);
+        } finally {
+            c.rollback();
+        }
     }
 
     private static String rejected(SqlAction action) throws Exception {
