@@ -1,309 +1,374 @@
 <mxfile host="app.diagrams.net">
-  <diagram name="UML Class Diagram" id="0wALc3zKbLyQVNYSYXok">
-    <mxGraphModel dx="1732" dy="1207" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+  <diagram name="КТ3 — Java" id="kt3">
+    <mxGraphModel pageWidth="2020" pageHeight="1610" page="1" grid="1" gridSize="10" arrows="1" connect="1">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-2" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;Respondent&lt;/b&gt;" vertex="1">
-          <mxGeometry height="192" width="250" x="413.99813363337876" y="520.0037504245925" as="geometry" />
+        <mxCell id="Respondent" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="20" y="20" width="440" height="230" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-3" parent="b9XGWC-IH1-pqSvYERcU-2" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- id: UUID&lt;br&gt;- age: int&lt;br&gt;- gender: str&lt;br&gt;- vision_correction: str" vertex="1">
-          <mxGeometry height="82" width="250" y="28" as="geometry" />
+        <mxCell id="RespondentTitle" vertex="1" parent="Respondent" style="rounded=0;fillColor=#dae8fc;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="Respondent">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-5" parent="b9XGWC-IH1-pqSvYERcU-2" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_id(): UUID&lt;br&gt;+ get_age(): int&lt;br&gt;+ get_gender(): str&lt;br&gt;+ get_vision_correction(): str" vertex="1">
-          <mxGeometry height="82" width="250" y="110" as="geometry" />
+        <mxCell id="RespondentFields" vertex="1" parent="Respondent" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- id: UUID&lt;br&gt;- age: int&lt;br&gt;- gender: String&lt;br&gt;- visionCorrection: String&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="96" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-6" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;VRApplication&lt;/b&gt;" vertex="1">
-          <mxGeometry height="228" width="350" x="723.9981336333788" y="520.0037504245925" as="geometry" />
+        <mxCell id="RespondentMethods" vertex="1" parent="Respondent" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getId(): UUID&lt;br&gt;+ getAge(): int&lt;br&gt;+ getGender(): String&lt;br&gt;+ getVisionCorrection(): String&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="134" width="440" height="96" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-7" parent="b9XGWC-IH1-pqSvYERcU-6" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- id: UUID&lt;br&gt;- name: str&lt;br&gt;- version: str&lt;br&gt;- areas_of_interest: List&amp;lt;AreaOfInterest&amp;gt;" vertex="1">
-          <mxGeometry height="82" width="350" y="28" as="geometry" />
+        <mxCell id="VRApplication" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="510" y="20" width="490" height="290" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-9" parent="b9XGWC-IH1-pqSvYERcU-6" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_id(): UUID&lt;br&gt;+ get_name(): str&lt;br&gt;+ get_version(): str&lt;br&gt;+ get_areas_of_interest(): List&amp;lt;AreaOfInterest&amp;gt;&lt;br&gt;+ add_aoi(aoi: AreaOfInterest): void&lt;br&gt;+ find_aoi_by_coords(x: int, y: int): Optional&amp;lt;AreaOfInterest&amp;gt;" vertex="1">
-          <mxGeometry height="118" width="350" y="110" as="geometry" />
+        <mxCell id="VRApplicationTitle" vertex="1" parent="VRApplication" style="rounded=0;fillColor=#dae8fc;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="VRApplication">
+          <mxGeometry as="geometry" x="0" y="0" width="490" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-10" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;TelemetryRecord&lt;/i&gt;&lt;/b&gt;" vertex="1">
-          <mxGeometry height="168" width="260" x="1253.9981336333788" y="520.0037504245925" as="geometry" />
+        <mxCell id="VRApplicationFields" vertex="1" parent="VRApplication" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- id: UUID&lt;br&gt;- name: String&lt;br&gt;- version: String&lt;br&gt;- areasOfInterest: List&amp;lt;AreaOfInterest&amp;gt;&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="490" height="96" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-11" parent="b9XGWC-IH1-pqSvYERcU-10" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="# id: int&lt;br&gt;# exact_time: str" vertex="1">
-          <mxGeometry height="46" width="260" y="40" as="geometry" />
+        <mxCell id="VRApplicationMethods" vertex="1" parent="VRApplication" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getId(): UUID&lt;br&gt;+ getName(): String&lt;br&gt;+ getVersion(): String&lt;br&gt;+ getAreasOfInterest(): List&amp;lt;AreaOfInterest&amp;gt;&lt;br&gt;+ addAoi(aoi: AreaOfInterest): void&lt;br&gt;+ findAoiByCoords(x: int, y: int): Optional&amp;lt;AreaOfInterest&amp;gt;&lt;br&gt;+ findAoiById(aoiId: int): Optional&amp;lt;AreaOfInterest&amp;gt;&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="134" width="490" height="156" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-13" parent="b9XGWC-IH1-pqSvYERcU-10" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_id(): int&lt;br&gt;+ get_exact_time(): str&lt;br&gt;+ get_time_in_seconds(): int&lt;br&gt;&lt;i&gt;+ is_valid(): bool&lt;/i&gt;" vertex="1">
-          <mxGeometry height="82" width="260" y="86" as="geometry" />
+        <mxCell id="TelemetryRecord" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1090" y="20" width="400" height="244" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-14" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;EmotionCategory&lt;/b&gt;" vertex="1">
-          <mxGeometry height="120" width="240" x="1843.9981336333788" y="520.0037504245925" as="geometry" />
+        <mxCell id="TelemetryRecordTitle" vertex="1" parent="TelemetryRecord" style="rounded=0;fillColor=#e1d5e7;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=3;align=center;verticalAlign=middle;html=0;" value="«abstract»&#10;TelemetryRecord">
+          <mxGeometry as="geometry" x="0" y="0" width="400" height="52" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-15" parent="b9XGWC-IH1-pqSvYERcU-14" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- id: int&lt;br&gt;- name: str" vertex="1">
-          <mxGeometry height="46" width="240" y="28" as="geometry" />
+        <mxCell id="TelemetryRecordFields" vertex="1" parent="TelemetryRecord" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;# id: int&lt;br&gt;# exactTime: String&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="52" width="400" height="56" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-17" parent="b9XGWC-IH1-pqSvYERcU-14" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_id(): int&lt;br&gt;+ get_name(): str" vertex="1">
-          <mxGeometry height="46" width="240" y="74" as="geometry" />
+        <mxCell id="TelemetryRecordMethods" vertex="1" parent="TelemetryRecord" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getId(): int&lt;br&gt;+ getExactTime(): String&lt;br&gt;+ getTimeInSeconds(): int&lt;br&gt;# hasValidTimestamp(): boolean&lt;br&gt;+ isValid(): boolean&lt;br&gt;+ describe(): String&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="108" width="400" height="136" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-18" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;TestSession&lt;/b&gt;" vertex="1">
-          <mxGeometry height="300" width="340" x="413.99813363337876" y="820.0037504245925" as="geometry" />
+        <mxCell id="EmotionCategory" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1560" y="20" width="440" height="210" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-19" parent="b9XGWC-IH1-pqSvYERcU-18" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- id: UUID&lt;br&gt;- respondent: Respondent&lt;br&gt;- application: VRApplication&lt;br&gt;- session_date: datetime&lt;br&gt;- gaze_points: List&amp;lt;GazePoint&amp;gt;&lt;br&gt;- facial_events: List&amp;lt;FacialExpressionEvent&amp;gt;" vertex="1">
-          <mxGeometry height="118" width="340" y="28" as="geometry" />
+        <mxCell id="EmotionCategoryTitle" vertex="1" parent="EmotionCategory" style="rounded=0;fillColor=#dae8fc;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="EmotionCategory">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-21" parent="b9XGWC-IH1-pqSvYERcU-18" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_id(): UUID&lt;br&gt;+ get_respondent(): Respondent&lt;br&gt;+ get_application(): VRApplication&lt;br&gt;+ get_session_date(): datetime&lt;br&gt;+ get_gaze_points(): List&amp;lt;GazePoint&amp;gt;&lt;br&gt;+ get_facial_events(): List&amp;lt;FacialExpressionEvent&amp;gt;&lt;br&gt;+ add_gaze_point(point: GazePoint): void&lt;br&gt;+ add_facial_event(event: FacialExpressionEvent): void" vertex="1">
-          <mxGeometry height="154" width="340" y="146" as="geometry" />
+        <mxCell id="EmotionCategoryFields" vertex="1" parent="EmotionCategory" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- id: int&lt;br&gt;- name: String&lt;br&gt;- emotions: List&amp;lt;Emotion&amp;gt;&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="76" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-22" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;GazePoint&lt;/b&gt;" vertex="1">
-          <mxGeometry height="246" width="270" x="1063.9981336333788" y="840.0037504245925" as="geometry" />
+        <mxCell id="EmotionCategoryMethods" vertex="1" parent="EmotionCategory" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getId(): int&lt;br&gt;+ getName(): String&lt;br&gt;+ getEmotions(): List&amp;lt;Emotion&amp;gt;&lt;br&gt;+ addEmotion(emotion: Emotion): void&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="114" width="440" height="96" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-23" parent="b9XGWC-IH1-pqSvYERcU-22" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- point_x: int&lt;br&gt;- point_y: int&lt;br&gt;- pupil_size: float&lt;br&gt;- aoi: Optional&amp;lt;AreaOfInterest&amp;gt;" vertex="1">
-          <mxGeometry height="82" width="270" y="28" as="geometry" />
+        <mxCell id="TestSession" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="20" y="380" width="440" height="390" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-25" parent="b9XGWC-IH1-pqSvYERcU-22" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_point_x(): int&lt;br&gt;+ get_point_y(): int&lt;br&gt;+ get_pupil_size(): float&lt;br&gt;+ get_aoi(): Optional&amp;lt;AreaOfInterest&amp;gt;&lt;br&gt;+ set_aoi(aoi: AreaOfInterest): void&lt;br&gt;+ is_blink(): bool&lt;br&gt;+ is_valid(): bool" vertex="1">
-          <mxGeometry height="136" width="270" y="110" as="geometry" />
+        <mxCell id="TestSessionTitle" vertex="1" parent="TestSession" style="rounded=0;fillColor=#dae8fc;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="TestSession">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-26" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;FacialExpressionEvent&lt;/b&gt;" vertex="1">
-          <mxGeometry height="138" width="260" x="1443.9981336333788" y="839.0037504245925" as="geometry" />
+        <mxCell id="TestSessionFields" vertex="1" parent="TestSession" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- id: UUID&lt;br&gt;- respondent: Respondent&lt;br&gt;- application: VRApplication&lt;br&gt;- sessionDate: LocalDateTime&lt;br&gt;- gazePoints: List&amp;lt;GazePoint&amp;gt;&lt;br&gt;- facialEvents: List&amp;lt;FacialExpressionEvent&amp;gt;&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="136" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-27" parent="b9XGWC-IH1-pqSvYERcU-26" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- emotion: Emotion&lt;br&gt;- intensity: float" vertex="1">
-          <mxGeometry height="46" width="260" y="28" as="geometry" />
+        <mxCell id="TestSessionMethods" vertex="1" parent="TestSession" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getId(): UUID&lt;br&gt;+ getRespondent(): Respondent&lt;br&gt;+ getApplication(): VRApplication&lt;br&gt;+ getSessionDate(): LocalDateTime&lt;br&gt;+ getGazePoints(): List&amp;lt;GazePoint&amp;gt;&lt;br&gt;+ getFacialEvents(): List&amp;lt;FacialExpressionEvent&amp;gt;&lt;br&gt;+ addGazePoint(point: GazePoint): void&lt;br&gt;+ addFacialEvent(event: FacialExpressionEvent): void&lt;br&gt;+ replaceGazePoints(filteredPoints: List&amp;lt;GazePoint&amp;gt;)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;: void&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="174" width="440" height="216" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-29" parent="b9XGWC-IH1-pqSvYERcU-26" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_emotion(): Emotion&lt;br&gt;+ get_intensity(): float&lt;br&gt;+ is_valid(): bool" vertex="1">
-          <mxGeometry height="64" width="260" y="74" as="geometry" />
+        <mxCell id="GazePoint" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="545" y="380" width="440" height="310" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-30" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;Emotion&lt;/b&gt;" vertex="1">
-          <mxGeometry height="156" width="260" x="1833.9981336333788" y="830.0037504245925" as="geometry" />
+        <mxCell id="GazePointTitle" vertex="1" parent="GazePoint" style="rounded=0;fillColor=#dae8fc;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="GazePoint">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-31" parent="b9XGWC-IH1-pqSvYERcU-30" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- id: int&lt;br&gt;- name: str&lt;br&gt;- category: EmotionCategory" vertex="1">
-          <mxGeometry height="64" width="260" y="28" as="geometry" />
+        <mxCell id="GazePointFields" vertex="1" parent="GazePoint" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- pointX: int&lt;br&gt;- pointY: int&lt;br&gt;- pupilSize: double&lt;br&gt;- aoi: AreaOfInterest&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="96" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-33" parent="b9XGWC-IH1-pqSvYERcU-30" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_id(): int&lt;br&gt;+ get_name(): str&lt;br&gt;+ get_category(): EmotionCategory" vertex="1">
-          <mxGeometry height="64" width="260" y="92" as="geometry" />
+        <mxCell id="GazePointMethods" vertex="1" parent="GazePoint" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getPointX(): int&lt;br&gt;+ getPointY(): int&lt;br&gt;+ getPupilSize(): double&lt;br&gt;+ getAoi(): Optional&amp;lt;AreaOfInterest&amp;gt;&lt;br&gt;+ setAoi(aoi: AreaOfInterest): void&lt;br&gt;+ isBlink(): boolean&lt;br&gt;+ isValid(): boolean&lt;br&gt;+ describe(): String&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="134" width="440" height="176" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-34" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;AreaOfInterest&lt;/b&gt;" vertex="1">
-          <mxGeometry height="210" width="260" x="803.9981336333788" y="1160.0037504245925" as="geometry" />
+        <mxCell id="FacialExpressionEvent" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1060" y="380" width="430" height="190" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-35" parent="b9XGWC-IH1-pqSvYERcU-34" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- id: int&lt;br&gt;- name: str&lt;br&gt;- x_min: int&lt;br&gt;- x_max: int&lt;br&gt;- y_min: int&lt;br&gt;- y_max: int" vertex="1">
-          <mxGeometry height="118" width="260" y="28" as="geometry" />
+        <mxCell id="FacialExpressionEventTitle" vertex="1" parent="FacialExpressionEvent" style="rounded=0;fillColor=#dae8fc;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="FacialExpressionEvent">
+          <mxGeometry as="geometry" x="0" y="0" width="430" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-37" parent="b9XGWC-IH1-pqSvYERcU-34" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_id(): int&lt;br&gt;+ get_name(): str&lt;br&gt;+ contains_point(x: int, y: int): bool" vertex="1">
-          <mxGeometry height="64" width="260" y="146" as="geometry" />
+        <mxCell id="FacialExpressionEventFields" vertex="1" parent="FacialExpressionEvent" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- emotion: Emotion&lt;br&gt;- intensity: double&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="430" height="56" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-38" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ReportExporter&lt;/b&gt;" vertex="1">
-          <mxGeometry height="82" width="440" x="1653.9981336333788" y="1180.0037504245925" as="geometry" />
+        <mxCell id="FacialExpressionEventMethods" vertex="1" parent="FacialExpressionEvent" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getEmotion(): Emotion&lt;br&gt;+ getIntensity(): double&lt;br&gt;+ isValid(): boolean&lt;br&gt;+ describe(): String&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="94" width="430" height="96" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-39" parent="b9XGWC-IH1-pqSvYERcU-38" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="" vertex="1">
-          <mxGeometry height="14" width="440" y="40" as="geometry" />
+        <mxCell id="Emotion" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1560" y="380" width="440" height="190" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-41" parent="b9XGWC-IH1-pqSvYERcU-38" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ export(metrics: SessionMetrics, chart_paths: List&amp;lt;str&amp;gt;, output_path: str): void" vertex="1">
-          <mxGeometry height="28" width="440" y="54" as="geometry" />
+        <mxCell id="EmotionTitle" vertex="1" parent="Emotion" style="rounded=0;fillColor=#dae8fc;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="Emotion">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-42" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;SessionAnalyzer&lt;/b&gt;" vertex="1">
-          <mxGeometry height="138" width="360" x="379.99813363337876" y="1475.0037504245925" as="geometry" />
+        <mxCell id="EmotionFields" vertex="1" parent="Emotion" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- id: int&lt;br&gt;- name: String&lt;br&gt;- category: EmotionCategory&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="76" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-43" parent="b9XGWC-IH1-pqSvYERcU-42" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- gaze_rate_hz: int" vertex="1">
-          <mxGeometry height="28" width="360" y="28" as="geometry" />
+        <mxCell id="EmotionMethods" vertex="1" parent="Emotion" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getId(): int&lt;br&gt;+ getName(): String&lt;br&gt;+ getCategory(): EmotionCategory&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="114" width="440" height="76" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-45" parent="b9XGWC-IH1-pqSvYERcU-42" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ filter_blinks(points: List&amp;lt;GazePoint&amp;gt;): List&amp;lt;GazePoint&amp;gt;&lt;br&gt;+ assign_aoi(session: TestSession): void&lt;br&gt;+ calculate_metrics(session: TestSession): SessionMetrics&lt;br&gt;- calculate_dwell_time(points: List&amp;lt;GazePoint&amp;gt;): dict" vertex="1">
-          <mxGeometry height="82" width="360" y="56" as="geometry" />
+        <mxCell id="JsonTelemetryLoader" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="20" y="840" width="440" height="250" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-46" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;SessionMetrics&lt;/b&gt;" vertex="1">
-          <mxGeometry height="228" width="320" x="833.9981336333788" y="1430.0037504245925" as="geometry" />
+        <mxCell id="JsonTelemetryLoaderTitle" vertex="1" parent="JsonTelemetryLoader" style="rounded=0;fillColor=#d5e8d4;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="JsonTelemetryLoader">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-47" parent="b9XGWC-IH1-pqSvYERcU-46" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- total_gaze_points: int&lt;br&gt;- total_emotion_points: int&lt;br&gt;- max_pupil: dict&lt;br&gt;- avg_pupil_per_aoi: dict&lt;br&gt;- dwell_time_per_aoi: dict&lt;br&gt;- emotions_by_category: dict&lt;br&gt;- predominant_category: dict&lt;br&gt;- predominant_emotion_intensity: dict&lt;br&gt;- predominant_emotion_duration: dict" vertex="1">
-          <mxGeometry height="172" width="320" y="28" as="geometry" />
+        <mxCell id="JsonTelemetryLoaderFields" vertex="1" parent="JsonTelemetryLoader" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- dictionaries: TelemetryDictionaries&lt;br&gt;- gson: Gson&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="56" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-49" parent="b9XGWC-IH1-pqSvYERcU-46" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ get_summary(): dict" vertex="1">
-          <mxGeometry height="28" width="320" y="200" as="geometry" />
+        <mxCell id="JsonTelemetryLoaderMethods" vertex="1" parent="JsonTelemetryLoader" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ loadSession(jsonPath: Path, respondent: Respondent,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;application: VRApplication): TestSession&lt;br&gt;- validateRecord(record: TelemetryRecord): boolean&lt;br&gt;- toGazePoint(raw: RawGazePoint,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;application: VRApplication): GazePoint&lt;br&gt;- toEmotionEvent(raw: RawEmotionEvent)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;: FacialExpressionEvent&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="94" width="440" height="156" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-50" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;ChartVisualizer&lt;/b&gt;" vertex="1">
-          <mxGeometry height="102" width="410" x="1213.9981336333788" y="1430.0037504245925" as="geometry" />
+        <mxCell id="AreaOfInterest" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="545" y="785" width="440" height="330" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-51" parent="b9XGWC-IH1-pqSvYERcU-50" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- dpi: int" vertex="1">
-          <mxGeometry height="28" width="410" y="28" as="geometry" />
+        <mxCell id="AreaOfInterestTitle" vertex="1" parent="AreaOfInterest" style="rounded=0;fillColor=#dae8fc;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="AreaOfInterest">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-53" parent="b9XGWC-IH1-pqSvYERcU-50" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ generate_pupil_chart(points: List&amp;lt;GazePoint&amp;gt;, path: str): str&lt;br&gt;+ generate_emotion_chart(events: List&amp;lt;FacialExpressionEvent&amp;gt;, path: str): str" vertex="1">
-          <mxGeometry height="46" width="410" y="56" as="geometry" />
+        <mxCell id="AreaOfInterestFields" vertex="1" parent="AreaOfInterest" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- id: int&lt;br&gt;- name: String&lt;br&gt;- xMin: int&lt;br&gt;- xMax: int&lt;br&gt;- yMin: int&lt;br&gt;- yMax: int&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="136" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-54" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#000000;swimlaneFillColor=#ffffff;fontSize=12;" value="&lt;b&gt;PdfReportExporter&lt;/b&gt;" vertex="1">
-          <mxGeometry height="120" width="440" x="1653.9981336333788" y="1430.0037504245925" as="geometry" />
+        <mxCell id="AreaOfInterestMethods" vertex="1" parent="AreaOfInterest" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getId(): int&lt;br&gt;+ getName(): String&lt;br&gt;+ getXMin(): int&lt;br&gt;+ getXMax(): int&lt;br&gt;+ getYMin(): int&lt;br&gt;+ getYMax(): int&lt;br&gt;+ containsPoint(x: int, y: int): boolean&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="174" width="440" height="156" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-55" parent="b9XGWC-IH1-pqSvYERcU-54" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- page_size: tuple" vertex="1">
-          <mxGeometry height="28" width="440" y="28" as="geometry" />
+        <mxCell id="TelemetryDictionaries" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1060" y="785" width="430" height="230" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-57" parent="b9XGWC-IH1-pqSvYERcU-54" style="text;strokeColor=#000000;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ export(metrics: SessionMetrics, chart_paths: List&amp;lt;str&amp;gt;, output_path: str): void&lt;br&gt;- render_cover_page(metrics: SessionMetrics): Figure&lt;br&gt;- render_chart_page(image_path: str): Figure" vertex="1">
-          <mxGeometry height="64" width="440" y="56" as="geometry" />
+        <mxCell id="TelemetryDictionariesTitle" vertex="1" parent="TelemetryDictionaries" style="rounded=0;fillColor=#d5e8d4;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="TelemetryDictionaries">
+          <mxGeometry as="geometry" x="0" y="0" width="430" height="38" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-58" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-10" value="">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="TelemetryDictionariesFields" vertex="1" parent="TelemetryDictionaries" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- categories: Map&amp;lt;Integer, EmotionCategory&amp;gt;&lt;br&gt;- emotions: Map&amp;lt;Integer, Emotion&amp;gt;&lt;br&gt;- defaultAois: List&amp;lt;AreaOfInterest&amp;gt;&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="430" height="76" />
+        </mxCell>
+        <mxCell id="TelemetryDictionariesMethods" vertex="1" parent="TelemetryDictionaries" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getCategories(): Map&amp;lt;Integer, EmotionCategory&amp;gt;&lt;br&gt;+ getEmotions(): Map&amp;lt;Integer, Emotion&amp;gt;&lt;br&gt;+ getDefaultAois(): List&amp;lt;AreaOfInterest&amp;gt;&lt;br&gt;+ getEmotionById(emotionId: int): Emotion&lt;br&gt;+ getCategoryById(categoryId: int): EmotionCategory&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="114" width="430" height="116" />
+        </mxCell>
+        <mxCell id="ReportExporter" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1560" y="785" width="440" height="128" />
+        </mxCell>
+        <mxCell id="ReportExporterTitle" vertex="1" parent="ReportExporter" style="rounded=0;fillColor=#e1d5e7;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="«interface»&#10;ReportExporter">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="52" />
+        </mxCell>
+        <mxCell id="ReportExporterMethods" vertex="1" parent="ReportExporter" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getFormatName(): String&lt;br&gt;+ export(session: TestSession, metrics: SessionMetrics,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;chartPaths: List&amp;lt;String&amp;gt;, outputPath: String): void&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="52" width="440" height="76" />
+        </mxCell>
+        <mxCell id="SessionAnalyzer" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="20" y="1160" width="440" height="250" />
+        </mxCell>
+        <mxCell id="SessionAnalyzerTitle" vertex="1" parent="SessionAnalyzer" style="rounded=0;fillColor=#d5e8d4;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="SessionAnalyzer">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
+        </mxCell>
+        <mxCell id="SessionAnalyzerFields" vertex="1" parent="SessionAnalyzer" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- gazeRateHz: int&lt;br&gt;- dictionaries: TelemetryDictionaries&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="56" />
+        </mxCell>
+        <mxCell id="SessionAnalyzerMethods" vertex="1" parent="SessionAnalyzer" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getGazeRateHz(): int&lt;br&gt;+ filterBlinks(session: TestSession): int&lt;br&gt;+ assignAoi(session: TestSession): void&lt;br&gt;+ calculateMetrics(session: TestSession,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;rawGazeCount: int, removedBlinks: int)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;: SessionMetrics&lt;br&gt;- round2(value: double): double&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="94" width="440" height="156" />
+        </mxCell>
+        <mxCell id="SessionMetrics" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="545" y="1150" width="440" height="430" />
+        </mxCell>
+        <mxCell id="SessionMetricsTitle" vertex="1" parent="SessionMetrics" style="rounded=0;fillColor=#d5e8d4;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="SessionMetrics">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
+        </mxCell>
+        <mxCell id="SessionMetricsFields" vertex="1" parent="SessionMetrics" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- rawGazePoints: int&lt;br&gt;- removedBlinks: int&lt;br&gt;- totalGazePoints: int&lt;br&gt;- totalEmotionPoints: int&lt;br&gt;- maxPupilPoint: GazePoint&lt;br&gt;- avgPupilPerAoi: Map&amp;lt;Integer, Double&amp;gt;&lt;br&gt;- dwellTimePerAoi: Map&amp;lt;Integer, Double&amp;gt;&lt;br&gt;- visitedAoiIds: Set&amp;lt;Integer&amp;gt;&lt;br&gt;- emotionsByCategory: Map&amp;lt;Integer, Integer&amp;gt;&lt;br&gt;- predominantCategory: EmotionCategory&lt;br&gt;- predominantCategoryDurationSec: int&lt;br&gt;- predominantEmotionIntensity: Emotion&lt;br&gt;- maxEmotionIntensity: double&lt;br&gt;- predominantEmotionDuration: Emotion&lt;br&gt;- predominantEmotionDurationSec: int&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="316" />
+        </mxCell>
+        <mxCell id="SessionMetricsMethods" vertex="1" parent="SessionMetrics" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getMaxPupilPoint(): GazePoint&lt;br&gt;+ getAvgPupilPerAoi(): Map&amp;lt;Integer, Double&amp;gt;&lt;br&gt;+ getDwellTimePerAoi(): Map&amp;lt;Integer, Double&amp;gt;&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="354" width="440" height="76" />
+        </mxCell>
+        <mxCell id="ChartVisualizer" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1060" y="1070" width="430" height="250" />
+        </mxCell>
+        <mxCell id="ChartVisualizerTitle" vertex="1" parent="ChartVisualizer" style="rounded=0;fillColor=#d5e8d4;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="ChartVisualizer">
+          <mxGeometry as="geometry" x="0" y="0" width="430" height="38" />
+        </mxCell>
+        <mxCell id="ChartVisualizerFields" vertex="1" parent="ChartVisualizer" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- width: int&lt;br&gt;- height: int&lt;br&gt;- dictionaries: TelemetryDictionaries&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="430" height="76" />
+        </mxCell>
+        <mxCell id="ChartVisualizerMethods" vertex="1" parent="ChartVisualizer" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getWidth(): int&lt;br&gt;+ getHeight(): int&lt;br&gt;+ generatePupilChart(session: TestSession,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;outputPath: String): String&lt;br&gt;+ generateEmotionChart(session: TestSession,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;outputPath: String): String&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="114" width="430" height="136" />
+        </mxCell>
+        <mxCell id="Main" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1060" y="1420" width="430" height="74" />
+        </mxCell>
+        <mxCell id="MainTitle" vertex="1" parent="Main" style="rounded=0;fillColor=#d5e8d4;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="Main">
+          <mxGeometry as="geometry" x="0" y="0" width="430" height="38" />
+        </mxCell>
+        <mxCell id="MainMethods" vertex="1" parent="Main" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ main(args: String[]): void&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="430" height="36" />
+        </mxCell>
+        <mxCell id="PdfReportExporter" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1560" y="1010" width="440" height="210" />
+        </mxCell>
+        <mxCell id="PdfReportExporterTitle" vertex="1" parent="PdfReportExporter" style="rounded=0;fillColor=#d5e8d4;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="PdfReportExporter">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
+        </mxCell>
+        <mxCell id="PdfReportExporterFields" vertex="1" parent="PdfReportExporter" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- dictionaries: TelemetryDictionaries&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="36" />
+        </mxCell>
+        <mxCell id="PdfReportExporterMethods" vertex="1" parent="PdfReportExporter" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getFormatName(): String&lt;br&gt;+ export(session: TestSession, metrics: SessionMetrics,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;chartPaths: List&amp;lt;String&amp;gt;, outputPath: String): void&lt;br&gt;- renderCoverPage(session: TestSession,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;metrics: SessionMetrics): BufferedImage&lt;br&gt;- renderChartPage(chartFile: File): BufferedImage&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="74" width="440" height="136" />
+        </mxCell>
+        <mxCell id="TextReportExporter" vertex="1" parent="1" style="group;" value="">
+          <mxGeometry as="geometry" x="1560" y="1380" width="440" height="150" />
+        </mxCell>
+        <mxCell id="TextReportExporterTitle" vertex="1" parent="TextReportExporter" style="rounded=0;fillColor=#d5e8d4;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;html=0;" value="TextReportExporter">
+          <mxGeometry as="geometry" x="0" y="0" width="440" height="38" />
+        </mxCell>
+        <mxCell id="TextReportExporterFields" vertex="1" parent="TextReportExporter" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- dictionaries: TelemetryDictionaries&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="38" width="440" height="36" />
+        </mxCell>
+        <mxCell id="TextReportExporterMethods" vertex="1" parent="TextReportExporter" style="rounded=0;strokeColor=#000000;strokeWidth=1.4;fillColor=#ffffff;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;fontSize=16;fontFamily=Arial;html=1;whiteSpace=nowrap;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ getFormatName(): String&lt;br&gt;+ export(session: TestSession, metrics: SessionMetrics,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;chartPaths: List&amp;lt;String&amp;gt;, outputPath: String): void&lt;/div&gt;">
+          <mxGeometry as="geometry" x="0" y="74" width="440" height="76" />
+        </mxCell>
+        <mxCell id="TestSession-Respondent" edge="1" parent="1" source="TestSession" target="Respondent" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.25;exitY=0.0;entryX=0.25;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=none;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TestSession-Respondentlab0" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="0..*">
+          <mxGeometry as="geometry" x="139" y="350" width="36" height="20" />
+        </mxCell>
+        <mxCell id="TestSession-Respondentlab1" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="1">
+          <mxGeometry as="geometry" x="129" y="258" width="36" height="20" />
+        </mxCell>
+        <mxCell id="TestSession-VRApplication" edge="1" parent="1" source="TestSession" target="VRApplication" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.7954545454545454;exitY=0.0;entryX=0.20408163265306123;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=none;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1198.9981336333788" y="740.0037504245925" />
-              <mxPoint x="1331.9981336333788" y="740.0037504245925" />
+              <mxPoint x="370" y="340" />
+              <mxPoint x="610" y="340" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-59" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-10" value="">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="TestSession-VRApplicationlab0" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="0..*">
+          <mxGeometry as="geometry" x="379" y="353" width="36" height="20" />
+        </mxCell>
+        <mxCell id="TestSession-VRApplicationlab1" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="1">
+          <mxGeometry as="geometry" x="611" y="315" width="36" height="20" />
+        </mxCell>
+        <mxCell id="TestSession-GazePoint" edge="1" parent="1" source="TestSession" target="GazePoint" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=1.0;exitY=0.3333333333333333;entryX=0.0;entryY=0.41935483870967744;startArrow=diamond;startFill=1;startSize=12;endArrow=none;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TestSession-GazePointlab0" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="1">
+          <mxGeometry as="geometry" x="455" y="480" width="36" height="20" />
+        </mxCell>
+        <mxCell id="TestSession-GazePointlab1" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="0..*">
+          <mxGeometry as="geometry" x="503" y="480" width="36" height="20" />
+        </mxCell>
+        <mxCell id="TestSession-FacialExpressionEvent" edge="1" parent="1" source="TestSession" target="FacialExpressionEvent" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=1.0;exitY=0.9358974358974359;entryX=0.32558139534883723;entryY=1.0;startArrow=diamond;startFill=1;startSize=12;endArrow=none;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1573.9981336333788" y="740.0037504245925" />
-              <mxPoint x="1435.9981336333788" y="740.0037504245925" />
+              <mxPoint x="1200" y="745" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-60" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-38" value="">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="TestSession-FacialExpressionEventlab0" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="1">
+          <mxGeometry as="geometry" x="459" y="716" width="36" height="20" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-61" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-34" value="contains">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="TestSession-FacialExpressionEventlab1" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="0..*">
+          <mxGeometry as="geometry" x="1208" y="579" width="36" height="20" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-62" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-61" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.82" y="12" as="geometry">
-            <mxPoint y="-25" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-63" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-61" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="1..*" vertex="1">
-          <mxGeometry relative="1" x="0.82" y="-12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-64" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" value="records">
-          <mxGeometry relative="1" x="-0.0614" as="geometry">
-            <mxPoint as="offset" />
+        <mxCell id="VRApplication-AreaOfInterest" edge="1" parent="1" source="VRApplication" target="AreaOfInterest" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.5714285714285714;exitY=1.0;entryX=0.0;entryY=0.16666666666666666;startArrow=none;startFill=1;startSize=12;endArrow=none;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="910" y="920" />
-              <mxPoint x="910" y="921.1" />
-            </Array>
-            <mxPoint x="753.9981339999997" y="920.0037499999999" as="sourcePoint" />
-            <mxPoint x="1063.998134" y="921.1037499999998" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-65" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-64" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.82" y="12" as="geometry">
-            <mxPoint x="-8" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-66" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-64" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.8194" y="-12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-67" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.12;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-26" value="records">
-          <mxGeometry relative="1" x="-0.0034" as="geometry">
-            <Array as="points">
-              <mxPoint x="830" y="857" />
-              <mxPoint x="830" y="780" />
-              <mxPoint x="1509" y="780" />
+              <mxPoint x="790" y="363" />
+              <mxPoint x="502" y="363" />
+              <mxPoint x="502" y="840" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-68" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-67" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.8234" y="12" as="geometry">
-            <mxPoint x="-44" y="16" as="offset" />
-          </mxGeometry>
+        <mxCell id="VRApplication-AreaOfInterestlab0" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="1">
+          <mxGeometry as="geometry" x="790" y="319" width="36" height="20" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-69" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-67" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.8181" y="-12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
+        <mxCell id="VRApplication-AreaOfInterestlab1" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="0..*">
+          <mxGeometry as="geometry" x="505" y="809" width="36" height="20" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-70" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endFill=0;endSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-30" value="groups">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="GazePoint-AreaOfInterest" edge="1" parent="1" source="GazePoint" target="AreaOfInterest" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.4954545454545455;exitY=1.0;entryX=0.4954545454545455;entryY=0.0;startArrow=none;startFill=1;startSize=12;endArrow=none;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-71" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-70" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.82" y="12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
+        <mxCell id="GazePoint-AreaOfInterestlab0" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="0..*">
+          <mxGeometry as="geometry" x="770" y="699" width="36" height="20" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-72" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-70" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="1..*" vertex="1">
-          <mxGeometry relative="1" x="0.82" y="-12" as="geometry">
-            <mxPoint y="-14" as="offset" />
-          </mxGeometry>
+        <mxCell id="GazePoint-AreaOfInterestlab1" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="0..1">
+          <mxGeometry as="geometry" x="770" y="760" width="36" height="20" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-73" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0.478;exitY=1.007;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;exitPerimeter=0;startArrow=open;startFill=0;" target="b9XGWC-IH1-pqSvYERcU-18" value="participates in">
-          <mxGeometry relative="1" x="-0.1212" y="-3" as="geometry">
-            <mxPoint as="offset" />
-            <Array as="points" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-74" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-73" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.82" y="12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-75" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-73" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.8122" y="-12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-76" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-18" value="tested in">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="GazePoint-TelemetryRecord" edge="1" parent="1" source="GazePoint" target="TelemetryRecord" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.8522727272727273;exitY=0.0;entryX=0.225;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=block;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="793.9981336333788" y="780.0037504245925" />
-              <mxPoint x="685.9981336333788" y="780.0037504245925" />
+              <mxPoint x="920" y="326" />
+              <mxPoint x="1180" y="326" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-77" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-76" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.82" y="12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
+        <mxCell id="FacialExpressionEvent-TelemetryRecord" edge="1" parent="1" source="FacialExpressionEvent" target="TelemetryRecord" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.7209302325581395;exitY=0.0;entryX=0.7;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=block;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-78" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-76" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.82" y="-12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
+        <mxCell id="FacialExpressionEvent-Emotion" edge="1" parent="1" source="FacialExpressionEvent" target="Emotion" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=1.0;exitY=0.5263157894736842;entryX=0.0;entryY=0.5263157894736842;startArrow=none;startFill=1;startSize=12;endArrow=none;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-79" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-34" value="hits">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="FacialExpressionEvent-Emotionlab0" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="0..*">
+          <mxGeometry as="geometry" x="1493" y="450" width="36" height="20" />
+        </mxCell>
+        <mxCell id="FacialExpressionEvent-Emotionlab1" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="1">
+          <mxGeometry as="geometry" x="1529" y="450" width="36" height="20" />
+        </mxCell>
+        <mxCell id="Emotion-EmotionCategory" edge="1" parent="1" source="Emotion" target="EmotionCategory" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=none;endFill=0;endSize=13;dashed=0;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Emotion-EmotionCategorylab0" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="0..*">
+          <mxGeometry as="geometry" x="1788" y="349" width="36" height="20" />
+        </mxCell>
+        <mxCell id="Emotion-EmotionCategorylab1" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;strokeColor=none;fillColor=none;" value="1">
+          <mxGeometry as="geometry" x="1780" y="239" width="36" height="20" />
+        </mxCell>
+        <mxCell id="JsonTelemetryLoader-TestSession" edge="1" parent="1" source="JsonTelemetryLoader" target="TestSession" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.4772727272727273;exitY=0.0;entryX=0.4772727272727273;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=open;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="SessionAnalyzer-TestSession" edge="1" parent="1" source="SessionAnalyzer" target="TestSession" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.0;exitY=0.32;entryX=0.0;entryY=0.7307692307692307;startArrow=none;startFill=1;startSize=12;endArrow=open;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1144.9981336333788" y="1255.0037504245925" />
+              <mxPoint x="4" y="1240" />
+              <mxPoint x="4" y="665" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-80" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-79" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="-0.82" y="12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
+        <mxCell id="SessionAnalyzer-SessionMetrics" edge="1" parent="1" source="SessionAnalyzer" target="SessionMetrics" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=1.0;exitY=0.52;entryX=0.0;entryY=0.32558139534883723;startArrow=none;startFill=1;startSize=12;endArrow=open;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-81" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-79" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="0..1" vertex="1">
-          <mxGeometry relative="1" x="0.82" y="-12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
+        <mxCell id="TelemetryDictionaries-AreaOfInterest" edge="1" parent="1" source="TelemetryDictionaries" target="AreaOfInterest" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.0;exitY=0.6652173913043479;entryX=1.0;entryY=0.4636363636363636;startArrow=none;startFill=1;startSize=12;endArrow=open;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-82" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-30" value="refers to">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-83" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-82" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="-0.82" y="12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-84" connectable="0" parent="b9XGWC-IH1-pqSvYERcU-82" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#000000;" value="1" vertex="1">
-          <mxGeometry relative="1" x="0.82" y="-12" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-85" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;endSize=10;entryX=0.3;entryY=1;entryDx=0;entryDy=0;exitX=0.377;exitY=0.001;exitDx=0;exitDy=0;exitPerimeter=0;" target="b9XGWC-IH1-pqSvYERcU-18" value="processes">
-          <mxGeometry relative="1" x="0.0366" as="geometry">
+        <mxCell id="TelemetryDictionaries-Emotion" edge="1" parent="1" source="TelemetryDictionaries" target="Emotion" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.9302325581395349;exitY=0.0;entryX=0.4090909090909091;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=open;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="515.7" y="1430" />
-            </Array>
-            <mxPoint x="520" y="1430" as="sourcePoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-86" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-46" value="creates">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-87" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-18" value="visualizes">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1403.9981336333788" y="1385.0037504245925" />
-              <mxPoint x="668.9981336333788" y="1385.0037504245925" />
+              <mxPoint x="1460" y="680" />
+              <mxPoint x="1740" y="680" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="b9XGWC-IH1-pqSvYERcU-88" edge="1" parent="1" source="b9XGWC-IH1-pqSvYERcU-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;endSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="b9XGWC-IH1-pqSvYERcU-46" value="uses">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="ChartVisualizer-TelemetryDictionaries" edge="1" parent="1" source="ChartVisualizer" target="TelemetryDictionaries" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.4883720930232558;exitY=0.0;entryX=0.4883720930232558;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=open;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Main-ChartVisualizer" edge="1" parent="1" source="Main" target="ChartVisualizer" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.32558139534883723;exitY=0.0;entryX=0.32558139534883723;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=open;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="Main-SessionAnalyzer" edge="1" parent="1" source="Main" target="SessionAnalyzer" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.0;exitY=1.0810810810810811;entryX=0.5;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=open;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1603.9981336333788" y="1230.0037504245925" />
-              <mxPoint x="1603.9981336333788" y="1365.0037504245925" />
-              <mxPoint x="1089.9981336333788" y="1365.0037504245925" />
+              <mxPoint x="1022" y="1500" />
+              <mxPoint x="1022" y="1594" />
+              <mxPoint x="240" y="1594" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PdfReportExporter-ReportExporter" edge="1" parent="1" source="PdfReportExporter" target="ReportExporter" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;startArrow=none;startFill=1;startSize=12;endArrow=block;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="TextReportExporter-ReportExporter" edge="1" parent="1" source="TextReportExporter" target="ReportExporter" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.0;exitY=0.4666666666666667;entryX=0.0;entryY=0.625;startArrow=none;startFill=1;startSize=12;endArrow=block;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1524" y="1450" />
+              <mxPoint x="1524" y="865" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Main-ReportExporter" edge="1" parent="1" source="Main" target="ReportExporter" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;exitX=0.8837209302325582;exitY=0.0;entryX=0.0;entryY=0.2734375;startArrow=none;startFill=1;startSize=12;endArrow=open;endFill=0;endSize=13;dashed=1;dashPattern=5 4;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1440" y="1350" />
+              <mxPoint x="1506" y="1350" />
+              <mxPoint x="1506" y="820" />
             </Array>
           </mxGeometry>
         </mxCell>
