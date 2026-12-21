@@ -67,4 +67,17 @@ from test_session s
 cross join generate_series(0, 179) as g(n)
 cross join dictionary d;
 
-commit;
+INSERT INTO test_session(id,respondent_id,application_id,session_date)
+SELECT '00000000-0000-4000-8000-000000001042',r.id,a.id,timestamp '2026-01-01 12:00'
+FROM respondent r CROSS JOIN vr_application a
+WHERE r.age=22 AND a.name='VR Racing Simulator' AND a.version='1.0';
+
+INSERT INTO gaze_point(session_id,point_x,point_y,pupil_size,exact_time)
+SELECT '00000000-0000-4000-8000-000000001042',x,y,p,ms*interval '1 millisecond'
+FROM (VALUES (150,150,0,0),(300,200,3,100),(150,150,4,200),
+             (600,300,5,300),(999,999,3,400)) AS g(x,y,p,ms);
+INSERT INTO facial_expression_event(session_id,emotion_id,intensity,exact_time)
+SELECT '00000000-0000-4000-8000-000000001042',e.id,v.intensity,v.t*interval '1 second'
+FROM (VALUES ('Joy (Радость)',0.5,1),('Anxiety (Тревога / Опасение)',0.9,3))
+ AS v(name,intensity,t) JOIN emotion e ON e.name=v.name;
+COMMIT;
